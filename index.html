@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Açaí Ritual — Açaiteria em Nova Iguaçu | Monte Seu Copo em Camadas</title>
+  <meta name="description" content="Açaiteria em Nova Iguaçu com montador interativo: monte seu açaí camada por camada, arraste para reordenar, veja o preço ao vivo e peça com Pix ou WhatsApp." />
+  <link rel="canonical" href="https://zacode-tech.github.io/acai-ritual/" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#0B0611" />
+  <meta property="og:title" content="Açaí Ritual — Açaiteria em Nova Iguaçu" />
+  <meta property="og:description" content="Monte seu açaí camada por camada, arraste para reordenar e peça com Pix ou WhatsApp." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zacode-tech.github.io/acai-ritual/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=1200&auto=format&fit=crop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Açaí Ritual — Açaiteria em Nova Iguaçu" />
+  <meta name="twitter:description" content="Seu copo, sua arquitetura: camadas arrastáveis, preço ao vivo e pedido online." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=1200&auto=format&fit=crop" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FoodEstablishment","name":"Açaí Ritual","servesCuisine":"Açaí","priceRange":"R$","telephone":"+55-21-98281-4880","url":"https://zacode-tech.github.io/acai-ritual/","address":{"@type":"PostalAddress","addressLocality":"Nova Iguaçu","addressRegion":"RJ","addressCountry":"BR"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"13:00","closes":"23:00"},"acceptsReservations":"False","hasMenu":"https://zacode-tech.github.io/acai-ritual/#cardapio"}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236B1D9E'/%3E%3Cstop offset='100%25' stop-color='%2328093B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Cpath d='M20 18h24l-3 28a4 4 0 0 1-4 3H27a4 4 0 0 1-4-3l-3-28z' fill='%23F7EFE5' opacity='.9'/%3E%3Cpath d='M21 26h22l-2 19a3 3 0 0 1-3 2H26a3 3 0 0 1-3-2l-2-19z' fill='%234A156B'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Syne (Display) & Plus Jakarta Sans (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bibliotecas via CDN com versões fixas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #0B0611;
+      --bg-surface: #150C21;
+      --bg-elevated: #201233;
+      --border-subtle: rgba(247, 239, 229, 0.1);
+      --border-glow: rgba(168, 85, 247, 0.4);
+      --text-primary: #F7EFE5;
+      --text-secondary: #B8A9C9;
+      --accent-acai: #581882;
+      --accent-berry: #E63946;
+      --accent-gold: #E5B95C;
+      --accent-green: #25D366;
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain sutil de filme sobre a tela */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Glow ambiental de fundo */
+    .ambient-glow {
+      position: fixed;
+      width: 60vw;
+      height: 60vw;
+      max-width: 700px;
+      max-height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 24, 138, 0.28) 0%, rgba(11, 6, 17, 0) 70%);
+      top: -15%;
+      right: -15%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(40px);
+    }
+
+    /* Header minimalista fixo */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 6, 17, 0.72);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #A855F7, #E63946);
+      box-shadow: 0 0 12px #A855F7;
+    }
+
+    .header-cta {
+      background: rgba(247, 239, 229, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-cta:hover {
+      background: var(--text-primary);
+      color: var(--bg-base);
+    }
+
+    /* HERO + PALCO 3D SCROLL SCRUBBING */
+    .hero-scroll-stage {
+      position: relative;
+      height: 210vh; /* Espaço para coreografia de rotação e derramamento no scroll */
+      z-index: 1;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      padding: 80px 20px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .hero-sticky {
+        grid-template-columns: 1.1fr 0.9fr;
+        padding: 80px 48px 40px;
+      }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-copy > * {
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+      background: rgba(229, 185, 92, 0.1);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(229, 185, 92, 0.25);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      background: linear-gradient(120deg, #F7EFE5 15%, #C084FC 65%, #E63946 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      max-width: 46ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7E22CE, #4C1D95);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 15px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 32px rgba(126, 34, 206, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(126, 34, 206, 0.65);
+    }
+
+    .scroll-hint {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+    }
+
+    .scroll-line {
+      width: 28px;
+      height: 2px;
+      background: rgba(247, 239, 229, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent-gold);
+      animation: slideLine 1.8s infinite ease-in-out;
+    }
+
+    @keyframes slideLine {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Container WebGL Three.js */
+    .canvas-3d-wrapper {
+      position: relative;
+      width: 100%;
+      height: 46vh;
+      min-height: 310px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 900px) {
+      .canvas-3d-wrapper {
+        height: 78vh;
+      }
+    }
+
+    #three-container {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #three-container:active {
+      cursor: grabbing;
+    }
+
+    .scroll-caption-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(21, 12, 33, 0.85);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    /* SEÇÃO DO ATELIÊ INTERATIVO (MONTADOR EM CAMADAS) */
+    .builder-section {
+      position: relative;
+      z-index: 5;
+      padding: 64px 16px 120px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 900px) {
+      .builder-section {
+        padding: 96px 48px 140px;
+      }
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .section-head {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      max-width: 42ch;
+      font-size: 0.96rem;
+    }
+
+    /* Grid Principal do Montador */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .builder-grid {
+        grid-template-columns: 380px 1fr 340px;
+        gap: 28px;
+      }
+    }
+
+    /* Painéis Glass / Elevados */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    /* COLUNA 1: PALCO DO COPO AO VIVO */
+    .cup-stage-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: radial-gradient(circle at 50% 30%, #261240 0%, #12091E 85%);
+    }
+
+    @media (min-width: 1024px) {
+      .cup-stage-panel {
+        position: sticky;
+        top: 86px;
+      }
+    }
+
+    /* Seletor de Tamanhos */
+    .size-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      background: rgba(11, 6, 17, 0.65);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .size-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 10px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.22s ease;
+      font-family: var(--font-sans);
+    }
+
+    .size-btn strong {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .size-btn span {
+      font-size: 0.72rem;
+      opacity: 0.8;
+    }
+
+    .size-btn.active {
+      background: var(--bg-elevated);
+      border-color: var(--border-glow);
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.25);
+    }
+
+    .size-btn.active strong {
+      color: var(--accent-gold);
+    }
+
+    /* Medidor de Capacidade */
+    .capacity-bar-wrap {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .capacity-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .capacity-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .capacity-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9333EA, #E63946);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .capacity-fill.full {
+      background: linear-gradient(90deg, #E5B95C, #25D366);
+    }
+
+    /* Canvas Visual do Copo Montado */
+    .cup-canvas-container {
+      position: relative;
+      width: 260px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 12px;
+    }
+
+    #cup-visualizer {
+      width: 260px;
+      height: 340px;
+      display: block;
+      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.65));
+    }
+
+    .cup-badge-float {
+      position: absolute;
+      top: 10px;
+      right: 0;
+      background: rgba(11, 6, 17, 0.85);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      backdrop-filter: blur(8px);
+    }
+
+    .cup-quick-actions {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .btn-ghost {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+    }
+
+    /* COLUNA 2: CATÁLOGO DE INGREDIENTES */
+    .ingredients-panel h3,
+    .stack-panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .panel-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-base);
+      border-color: var(--text-primary);
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .ingredients-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ing-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 112px;
+    }
+
+    .ing-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+      background: #281740;
+    }
+
+    .ing-card:active {
+      transform: scale(0.97);
+    }
+
+    .ing-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .ing-info strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .ing-price {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ing-add-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* COLUNA 3: PILHA DE CAMADAS ARRASTÁVEL (DRAG & DROP) */
+    .layers-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .drag-badge {
+      font-size: 0.72rem;
+      background: rgba(168, 85, 247, 0.16);
+      color: #D8B4FE;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .layer-direction-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      opacity: 0.75;
+      padding: 6px 4px;
+    }
+
+    .layers-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 210px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 18px;
+    }
+
+    .layers-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .layers-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    .layer-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .layer-item:active {
+      cursor: grabbing;
+    }
+
+    .layer-item.sortable-ghost {
+      opacity: 0.4;
+      border-style: dashed;
+      border-color: var(--accent-gold);
+    }
+
+    .layer-item.sortable-chosen {
+      background: #2E194A;
+      border-color: #C084FC;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .drag-handle {
+      color: var(--text-secondary);
+      opacity: 0.6;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 4px 2px;
+    }
+
+    .layer-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .layer-color-pill {
+      width: 14px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .layer-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .layer-details strong {
+      display: block;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .layer-details span {
+      font-size: 0.74rem;
+      color: var(--accent-gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .layer-remove {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .layer-remove:hover {
+      background: rgba(230, 57, 70, 0.2);
+      color: #FF6B6B;
+    }
+
+    .empty-layers {
+      border: 1px dashed var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    /* Resumo Financeiro e Ações Finais */
+    .checkout-box {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .price-row span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .total-price {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: var(--accent-green);
+      color: #062110;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.3);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .btn-story {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.16), rgba(221, 42, 123, 0.22), rgba(129, 52, 175, 0.25));
+      border: 1px solid rgba(221, 42, 123, 0.45);
+      color: #F7EFE5;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-story:hover {
+      background: linear-gradient(135deg, rgba(245, 133, 41, 0.28), rgba(221, 42, 123, 0.35), rgba(129, 52, 175, 0.4));
+      transform: translateY(-1px);
+    }
+
+    /* MODAIS (UPSELL DE TAMANHO + PREVIEW DE STORY + CHECKOUT RÁPIDO) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 3, 12, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .upsell-badge {
+      display: inline-block;
+      background: rgba(229, 185, 92, 0.16);
+      color: var(--accent-gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .modal-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .upsell-comparison {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .upsell-arrow {
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .story-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #story-preview-img {
+      width: 210px;
+      height: 373px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      object-fit: cover;
+    }
+
+    /* Inputs do Modal de Pedido */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #C084FC;
+    }
+
+    /* Toast de feedback tátil */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      color: var(--text-primary);
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+
+    .header-actions{display:flex;gap:8px;align-items:center}.builder-grid>*{min-width:0}.panel{min-width:0}.category-tabs{max-width:100%}img{max-width:100%}
+    .cart-button{position:relative;background:var(--text-primary);color:var(--bg-base);border:0;padding:9px 15px;border-radius:var(--radius-pill);font-weight:800;cursor:pointer;font-family:var(--font-sans)}
+    .cart-count{position:absolute;top:-7px;right:-5px;background:var(--accent-berry);color:#fff;border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-size:.72rem}
+    .menu-section,.info-section{position:relative;z-index:5;max-width:1280px;margin:0 auto;padding:30px 16px 90px}
+    @media(min-width:900px){.menu-section,.info-section{padding-left:48px;padding-right:48px}}
+    .menu-grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:640px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:1024px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+    .menu-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .menu-card img{width:100%;height:220px;object-fit:cover;display:block}
+    .menu-card-body{padding:20px}.menu-card h3{font-family:var(--font-display);font-size:1.25rem;margin-bottom:7px}.menu-card p{color:var(--text-secondary);font-size:.92rem;min-height:66px}
+    .menu-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}.menu-price{color:var(--accent-gold);font-size:1.25rem;font-weight:800}
+    .add-product{background:linear-gradient(135deg,#7E22CE,#4C1D95);color:#fff;border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer}
+    .info-grid{display:grid;gap:16px}@media(min-width:800px){.info-grid{grid-template-columns:repeat(3,1fr)}}
+    .info-card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:24px}.info-card h3{font-family:var(--font-display);margin-bottom:8px}.info-card p{color:var(--text-secondary)}
+    footer{border-top:1px solid var(--border-subtle);padding:34px 20px 100px;text-align:center;color:var(--text-secondary);position:relative;z-index:5}
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:900;width:58px;height:58px;border-radius:50%;background:var(--accent-green);display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.38);color:#062110}
+    .btn-cart-add{width:100%;background:linear-gradient(135deg,#7E22CE,#4C1D95);color:#fff;border:1px solid rgba(255,255,255,.2);padding:15px 20px;border-radius:14px;font-weight:800;cursor:pointer}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(7,3,12,.72);backdrop-filter:blur(8px);z-index:1100;opacity:0;pointer-events:none;transition:opacity .25s}
+    .drawer-backdrop.open{opacity:1;pointer-events:auto}
+    .cart-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg-surface);z-index:1101;transform:translateX(105%);transition:transform .32s cubic-bezier(.22,1,.36,1);padding:24px;overflow-y:auto;box-shadow:-24px 0 70px rgba(0,0,0,.55)}
+    .cart-drawer.open{transform:none}.cart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.cart-head h3{font-family:var(--font-display);font-size:1.5rem}
+    .cart-item{border:1px solid var(--border-subtle);background:var(--bg-elevated);border-radius:16px;padding:15px;margin-bottom:12px}.cart-item-top{display:flex;justify-content:space-between;gap:12px}.cart-item small{display:block;color:var(--text-secondary);white-space:pre-line;margin-top:7px;line-height:1.45}
+    .qty-controls{display:flex;align-items:center;gap:9px;margin-top:12px}.qty-controls button{width:32px;height:32px;border-radius:50%;border:1px solid var(--border-subtle);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:1rem}
+    .remove-item{margin-left:auto;background:none;border:0;color:#ff8a94;cursor:pointer;font-weight:700}.cart-empty{color:var(--text-secondary);text-align:center;padding:42px 10px;border:1px dashed var(--border-subtle);border-radius:16px}
+    .summary-line{display:flex;justify-content:space-between;color:var(--text-secondary);margin:9px 0}.summary-line strong{color:var(--text-primary)}
+    .checkout-card{max-width:560px;max-height:92dvh;overflow-y:auto}.form-grid{display:grid;gap:0 12px}@media(min-width:560px){.form-grid.two{grid-template-columns:1fr 1fr}.form-grid.three{grid-template-columns:2fr 1fr 1fr}}
+    .field-error{display:none;color:#ff8a94;font-size:.76rem;margin-top:4px}.form-group.invalid .field-error{display:block}.form-group.invalid .form-input{border-color:#e63946}
+    textarea.form-input{resize:vertical;min-height:74px}select.form-input{appearance:auto}
+    .pix-panel{display:none;text-align:center;border:1px solid var(--border-glow);border-radius:18px;padding:18px;margin-top:16px;background:rgba(255,255,255,.03)}.pix-panel.open{display:block}
+    #pix-qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:14px;margin:12px auto}#pix-qr svg{width:100%;height:100%}
+    .pix-code{width:100%;min-height:76px;background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:.72rem;word-break:break-all}
+    .confirmation{display:none;text-align:center;padding:12px 0}.confirmation.open{display:block}.confirmation-check{width:72px;height:72px;border-radius:50%;background:rgba(37,211,102,.16);color:var(--accent-green);display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px}
+    .toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+    @media(max-width:560px){.header-cta{display:none}.hero-sticky{padding-top:76px}.canvas-3d-wrapper{height:38vh;min-height:260px}.cup-canvas-container{width:min(260px,82vw)}#cup-visualizer{width:min(260px,82vw);height:auto;aspect-ratio:260/340}}
+
+    /* Respeito a prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header>
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      AÇAÍ RITUAL
+    </a>
+    <div class="header-actions">
+      <a href="#cardapio" class="header-cta">Cardápio</a>
+      <a href="#montador" class="header-cta">Montar Copo ↓</a>
+      <button type="button" class="cart-button" id="btn-open-cart" aria-label="Abrir sacola">Sacola <span class="cart-count" id="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <!-- SEÇÃO 1: HERO COM POTE 3D QUE GIRA E DERRAMA NO SCROLL -->
+  <section class="hero-scroll-stage" id="hero-stage">
+    <div class="hero-sticky">
+      <div class="hero-copy">
+        <div class="eyebrow">✦ Polpa Pura do Pará • Camadas Vivas</div>
+        <h1>Esculpa cada <span>camada</span> do seu açaí.</h1>
+        <p class="hero-sub">
+          Intercale cremes aveludados, caldas e frutas frescas. Arraste para mudar a ordem exata da colherada e finalize com Pix ou WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#montador" class="btn-primary">
+            Começar a Montar
+            <span>→</span>
+          </a>
+          <div class="scroll-hint">
+            <span class="scroll-line"></span>
+            Role para ver o derramamento
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-3d-wrapper">
+        <div id="three-container" aria-label="Pote 3D interativo de açaí derramando calda"></div>
+        <div class="scroll-caption-pill" id="scroll-caption">
+          Role a página para inclinar o pote 3D
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: ATELIÊ INTERATIVO DE MONTAGEM EM CAMADAS -->
+  <main class="builder-section" id="montador">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Ateliê Interativo</div>
+        <h2>Seu copo, sua arquitetura.</h2>
+      </div>
+      <p>Toque nos ingredientes para empilhar. Depois, arraste as camadas na coluna à direita para reorganizar a ordem do copo.</p>
+    </div>
+
+    <div class="builder-grid">
+      <!-- COLUNA 1: VISUALIZADOR DO COPO + TAMANHO + CAPACIDADE -->
+      <section class="panel cup-stage-panel" aria-label="Visualização em tempo real do copo">
+        <div class="size-selector" role="group" aria-label="Escolha o tamanho do copo">
+          <button type="button" class="size-btn active" data-size="300">
+            <strong>300 ml</strong>
+            <span>Até 5 cam.</span>
+          </button>
+          <button type="button" class="size-btn" data-size="500">
+            <strong>500 ml</strong>
+            <span>Até 8 cam.</span>
+          </button>
+          <button type="button" class="size-btn" data-size="700">
+            <strong>700 ml</strong>
+            <span>Até 11 cam.</span>
+          </button>
+        </div>
+
+        <div class="capacity-bar-wrap">
+          <div class="capacity-meta">
+            <span id="capacity-label">Capacidade: 5 / 5 camadas</span>
+            <span id="capacity-percent">100%</span>
+          </div>
+          <div class="capacity-track">
+            <div class="capacity-fill" id="capacity-fill"></div>
+          </div>
+        </div>
+
+        <div class="cup-canvas-container">
+          <span class="cup-badge-float" id="cup-size-badge">Copo 300ml</span>
+          <canvas id="cup-visualizer" width="520" height="680"></canvas>
+        </div>
+
+        <div class="cup-quick-actions">
+          <button type="button" class="btn-ghost" id="btn-preset">↺ Receita Clássica</button>
+          <button type="button" class="btn-ghost" id="btn-clear">✕ Esvaziar Copo</button>
+        </div>
+      </section>
+
+      <!-- COLUNA 2: INGREDIENTES -->
+      <section class="panel ingredients-panel" aria-label="Ingredientes disponíveis">
+        <h3>1. Escolha as Camadas</h3>
+        <p class="panel-subtitle">Adicione quantas vezes quiser para intercalar sabores.</p>
+
+        <div class="category-tabs" role="tablist">
+          <button type="button" class="cat-tab active" data-cat="all">Todos</button>
+          <button type="button" class="cat-tab" data-cat="bases">Bases & Cremes</button>
+          <button type="button" class="cat-tab" data-cat="caldas">Caldas & Pós</button>
+          <button type="button" class="cat-tab" data-cat="frutas">Frutas & Crocantes</button>
+        </div>
+
+        <div class="ingredients-grid" id="ingredients-grid"></div>
+      </section>
+
+      <!-- COLUNA 3: ORDEM DAS CAMADAS (ARRASTÁVEL) + CHECKOUT -->
+      <section class="panel stack-panel" aria-label="Ordem das camadas e resumo do pedido">
+        <div class="layers-header">
+          <h3>2. Ordem no Copo</h3>
+          <span class="drag-badge">☰ Arraste</span>
+        </div>
+        <p class="panel-subtitle">De cima (topo) para baixo (fundo do copo).</p>
+
+        <div class="layer-direction-label">
+          <span>▲ Topo do copo</span>
+          <span>Colherada 1</span>
+        </div>
+
+        <ul class="layers-list" id="layers-list"></ul>
+
+        <div class="checkout-box">
+          <div class="price-row">
+            <span>Total do seu copo</span>
+            <strong class="total-price" id="total-price">R$ 0,00</strong>
+          </div>
+
+          <div class="action-stack">
+            <button type="button" class="btn-cart-add" id="btn-add-builder">Adicionar copo montado à sacola</button>
+            <button type="button" class="btn-whatsapp" id="btn-open-order">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              Pedir no WhatsApp
+            </button>
+
+            <button type="button" class="btn-story" id="btn-generate-story">
+              ✦ Gerar Imagem para Stories
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+  <section class="menu-section" id="cardapio" aria-labelledby="menu-title">
+    <div class="section-head">
+      <div><div class="eyebrow">Cardápio da casa</div><h2 id="menu-title">Clássicos prontos pra pedir.</h2></div>
+      <p>Não quer montar camada por camada? Escolha um ritual da casa e adicione direto à sacola.</p>
+    </div>
+    <div class="menu-grid" id="menu-grid"></div>
+  </section>
+
+  <section class="info-section" aria-label="Informações da loja">
+    <div class="info-grid">
+      <article class="info-card"><h3>Onde estamos</h3><p>Centro de Nova Iguaçu/RJ. Retirada na loja ou delivery pela região.</p></article>
+      <article class="info-card"><h3>Horário</h3><p>Todos os dias, das 13h às 23h. Copo montado na hora, do seu jeito.</p></article>
+      <article class="info-card"><h3>Pagamento</h3><p>Pix com QR Code no checkout, cartão ou dinheiro na entrega/retirada.</p></article>
+    </div>
+  </section>
+  <footer><strong>AÇAÍ RITUAL</strong><br/>Açaiteria em Nova Iguaçu/RJ • Pedidos pelo site ou WhatsApp (21) 98281-4880</footer>
+  <a class="whatsapp-float" href="https://wa.me/5521982814880?text=Ol%C3%A1!%20Quero%20pedir%20um%20a%C3%A7a%C3%AD%20no%20A%C3%A7a%C3%AD%20Ritual." target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp">
+    <svg width="29" height="29" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </a>
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Sacola de pedidos" aria-hidden="true">
+    <div class="cart-head"><h3>Sua sacola</h3><button type="button" class="modal-close" id="btn-close-cart" aria-label="Fechar sacola" style="position:static">✕</button></div>
+    <div id="cart-items"></div>
+    <div class="summary-line"><span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+    <div class="summary-line"><span>Entrega</span><strong id="cart-delivery-label">Calculada no checkout</strong></div>
+    <p style="color:var(--text-secondary);font-size:.84rem;margin:12px 0">Delivery R$ 6,00 • grátis em pedidos a partir de R$ 60,00. Retirada sem taxa.</p>
+    <button type="button" class="btn-primary" id="btn-checkout" style="width:100%;justify-content:center">Finalizar pedido</button>
+  </aside>
+
+  <!-- MODAL 1: UPSELL DE TAMANHO QUANDO O COPO ENCHE -->
+  <div class="modal-backdrop" id="upsell-modal" role="dialog" aria-modal="true" aria-labelledby="upsell-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="upsell-modal" aria-label="Fechar">✕</button>
+      <span class="upsell-badge">⚡ Copo no limite máximo!</span>
+      <h4 id="upsell-title">Quer espaço para mais camadas?</h4>
+      <p id="upsell-desc">Seu copo atual atingiu 100% da capacidade. Evolua o tamanho agora sem perder o que você já montou.</p>
+
+      <div class="upsell-comparison">
+        <div>
+          <small style="color:var(--text-secondary);display:block;">Atual</small>
+          <strong id="upsell-from">300 ml (5 camadas)</strong>
+        </div>
+        <span class="upsell-arrow">→</span>
+        <div style="text-align:right;">
+          <small style="color:var(--accent-gold);display:block;">Upgrade</small>
+          <strong id="upsell-to">500 ml (8 camadas)</strong>
+        </div>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" style="width:100%;justify-content:center;" id="btn-accept-upsell">
+          Evoluir Tamanho Agora
+        </button>
+        <button type="button" class="btn-ghost" data-close="upsell-modal">
+          Manter tamanho atual
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: IMAGEM COMPARTILHÁVEL PARA INSTAGRAM STORIES -->
+  <div class="modal-backdrop" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close="story-modal" aria-label="Fechar">✕</button>
+      <span class="upsell-badge">✦ Card Exclusivo 9:16</span>
+      <h4 id="story-title">Pronto para os Stories</h4>
+      <p>Salve a arte do seu copo exclusivo e marque <strong>#MeuAcaiRitual</strong> nos Stories.</p>
+
+      <div class="story-preview-wrap">
+        <img id="story-preview-img" alt="Pré-visualização do copo de açaí montado para Stories" />
+        <button type="button" class="btn-primary" style="width:100%;justify-content:center;" id="btn-download-story">
+          ↓ Baixar Imagem (PNG HD)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CHECKOUT COMPLETO + PIX -->
+  <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <div class="modal-card checkout-card">
+      <button type="button" class="modal-close" data-close="order-modal" aria-label="Fechar">✕</button>
+      <div id="checkout-form-wrap">
+        <span class="upsell-badge">Checkout</span>
+        <h4 id="order-title">Finalizar pedido</h4>
+        <p>Confira seus dados. No Pix, o QR Code é gerado com o total exato e o comprovante de venda vai para o seu e-mail após a confirmação do pagamento.</p>
+        <form id="checkout-form" novalidate>
+          <div class="form-grid two">
+            <div class="form-group"><label for="customer-name">Nome completo *</label><input id="customer-name" class="form-input" autocomplete="name" placeholder="Seu nome"><span class="field-error">Informe seu nome.</span></div>
+            <div class="form-group"><label for="customer-email">E-mail *</label><input id="customer-email" type="email" class="form-input" autocomplete="email" placeholder="voce@email.com"><span class="field-error">Informe um e-mail válido.</span></div>
+          </div>
+          <div class="form-grid two">
+            <div class="form-group"><label for="customer-phone">WhatsApp *</label><input id="customer-phone" class="form-input" inputmode="tel" autocomplete="tel" placeholder="(21) 99999-9999"><span class="field-error">Informe um WhatsApp válido com DDD.</span></div>
+            <div class="form-group"><label for="customer-delivery">Entrega ou retirada *</label><select id="customer-delivery" class="form-input"><option value="Retirada na loja">Retirada na loja (grátis)</option><option value="Delivery">Delivery (R$ 6,00 • grátis ≥ R$ 60)</option></select></div>
+          </div>
+          <div id="address-fields" style="display:none">
+            <div class="form-grid three">
+              <div class="form-group"><label for="customer-street">Rua *</label><input id="customer-street" class="form-input" autocomplete="street-address" placeholder="Rua / Avenida"><span class="field-error">Informe a rua.</span></div>
+              <div class="form-group"><label for="customer-number">Número *</label><input id="customer-number" class="form-input" placeholder="123"><span class="field-error">Informe o número.</span></div>
+              <div class="form-group"><label for="customer-cep">CEP *</label><input id="customer-cep" class="form-input" inputmode="numeric" autocomplete="postal-code" placeholder="26200-000"><span class="field-error">Informe um CEP válido.</span></div>
+            </div>
+            <div class="form-group"><label for="customer-neighborhood">Bairro *</label><input id="customer-neighborhood" class="form-input" placeholder="Bairro"><span class="field-error">Informe o bairro.</span></div>
+          </div>
+          <div class="form-group"><label for="customer-notes">Observação</label><textarea id="customer-notes" class="form-input" placeholder="Ponto de referência, tirar algum item, troco..."></textarea></div>
+          <div class="form-group"><label for="customer-payment">Forma de pagamento *</label><select id="customer-payment" class="form-input"><option value="Pix">Pix (QR Code agora)</option><option value="Cartão na entrega/retirada">Cartão na entrega/retirada</option><option value="Dinheiro">Dinheiro</option></select></div>
+          <div class="summary-line"><span>Subtotal</span><strong id="checkout-subtotal">R$ 0,00</strong></div>
+          <div class="summary-line"><span>Entrega</span><strong id="checkout-delivery">R$ 0,00</strong></div>
+          <div class="price-row" style="margin:12px 0 18px"><span>Total</span><strong class="total-price" id="checkout-total">R$ 0,00</strong></div>
+          <div class="action-stack">
+            <button type="submit" class="btn-primary" id="btn-submit-order" style="width:100%;justify-content:center">Confirmar pedido</button>
+            <button type="button" class="btn-whatsapp" id="btn-confirm-whatsapp">Enviar pedido pelo WhatsApp</button>
+          </div>
+        </form>
+        <div class="pix-panel" id="pix-panel" aria-live="polite">
+          <strong>Pague com Pix</strong>
+          <div id="pix-qr" aria-label="QR Code Pix"></div>
+          <textarea class="pix-code" id="pix-code" readonly aria-label="Código Pix copia e cola"></textarea>
+          <button type="button" class="btn-ghost" id="btn-copy-pix" style="width:100%;margin-top:10px">Copiar código Pix</button><button type="button" class="btn-primary" id="btn-pix-done" style="width:100%;justify-content:center;margin-top:10px">Já paguei, ver confirmação</button>
+          <p style="margin:12px 0 0;font-size:.85rem">Recebedor: ISAC GONCALVES DA SILVA. Depois de pagar, envie o comprovante no WhatsApp para liberarmos o preparo.</p>
+        </div>
+      </div>
+      <div class="confirmation" id="order-confirmation" aria-live="polite">
+        <div class="confirmation-check">✓</div>
+        <h4>Pedido registrado!</h4>
+        <p id="confirmation-text"></p>
+        <div class="action-stack">
+          <button type="button" class="btn-whatsapp" id="btn-confirmation-whatsapp">Enviar resumo no WhatsApp</button>
+          <button type="button" class="btn-ghost" data-close="order-modal">Continuar no site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURAÇÃO DA LOJA E CATÁLOGO DE CAMADAS
+       ========================================================================== */
+    const STORE_CONFIG = {
+      name: "AÇAÍ RITUAL",
+      whatsappNumber: "5521982814880",
+      instagramHandle: "#MeuAcaiRitual"
+    };
+
+    const SIZES = {
+      300: { label: "300 ml", basePrice: 8.00, maxLayers: 5, nextSize: 500 },
+      500: { label: "500 ml", basePrice: 12.00, maxLayers: 8, nextSize: 700 },
+      700: { label: "700 ml", basePrice: 16.00, maxLayers: 11, nextSize: null }
+    };
+
+    const INGREDIENTS = [
+      { id: "acai", name: "Açaí Puro Cremoso", category: "bases", price: 3.50, color: "#4A156B", color2: "#2B0942", texture: "sorbet", emoji: "🫐" },
+      { id: "cupuacu", name: "Creme de Cupuaçu", category: "bases", price: 4.00, color: "#F2DFB6", color2: "#DFC48C", texture: "cream", emoji: "🍈" },
+      { id: "creme-ninho", name: "Creme de Leite Ninho", category: "bases", price: 4.50, color: "#FFFDF7", color2: "#EFE6D2", texture: "cream", emoji: "🥛" },
+      { id: "leite-cond", name: "Leite Condensado", category: "caldas", price: 2.50, color: "#F7E7B4", color2: "#E6CE8A", texture: "drizzle", emoji: "🍯" },
+      { id: "leite-ninho-po", name: "Leite Ninho em Pó", category: "caldas", price: 3.00, color: "#FAF6EB", color2: "#E8E0CC", texture: "powder", emoji: "☁️" },
+      { id: "nutella", name: "Creme de Avelã (Nutella)", category: "caldas", price: 5.50, color: "#3D1E10", color2: "#241007", texture: "drizzle", emoji: "🍫" },
+      { id: "morango", name: "Morango Fresco Picado", category: "frutas", price: 4.00, color: "#E63946", color2: "#9E1924", texture: "chunks", emoji: "🍓" },
+      { id: "banana", name: "Banana Caramelizada", category: "frutas", price: 2.50, color: "#F4D35E", color2: "#D9AE2B", texture: "chunks", emoji: "🍌" },
+      { id: "kiwi", name: "Kiwi Fatiado", category: "frutas", price: 3.50, color: "#7CB518", color2: "#4F770E", texture: "chunks", emoji: "🥝" },
+      { id: "granola", name: "Granola Crocante Mel", category: "frutas", price: 2.50, color: "#B07D48", color2: "#7A5126", texture: "crunch", emoji: "🌾" },
+      { id: "pacoca", name: "Paçoca Triturada", category: "caldas", price: 2.50, color: "#C9965B", color2: "#9C6D38", texture: "powder", emoji: "🥜" },
+      { id: "chocoball", name: "Chocoball Crocante", category: "frutas", price: 3.00, color: "#2B1B17", color2: "#D9C5B2", texture: "crunch", emoji: "⚪" }
+    ];
+
+    // Receita clássica do vídeo (armazenada de CIMA para BAIXO na UI, invertida na física do copo)
+    const PRESET_RECIPE = ["morango", "leite-ninho-po", "acai", "leite-cond", "acai"];
+
+    let state = {
+      size: 300,
+      layers: [], // Array de objetos { uid, ingredientId } — índice 0 = TOPO do copo
+      activeCategory: "all",
+      upsellShownForSize: {}
+    };
+
+    /* ==========================================================================
+       2. CENA 3D INTERATIVA COM THREE.JS + GSAP SCROLLTRIGGER (POTE QUE GIRA E DERRAMA)
+       ========================================================================== */
+    function initThreeHero() {
+      const container = document.getElementById("three-container");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.4, 7.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Iluminação de estúdio editorial
+      const ambientLight = new THREE.AmbientLight(0xf7efe5, 0.65);
+      scene.add(ambientLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+      keyLight.position.set(4, 6, 5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(0xc084fc, 2.2, 15);
+      rimLight.position.set(-4, 2, -2);
+      scene.add(rimLight);
+
+      const berryLight = new THREE.PointLight(0xe63946, 1.4, 12);
+      berryLight.position.set(3, -3, 3);
+      scene.add(berryLight);
+
+      // Grupo principal do Pote 3D
+      const potGroup = new THREE.Group();
+      scene.add(potGroup);
+
+      // Corpo do Pote (Fosco roxo escuro premium)
+      const potGeo = new THREE.CylinderGeometry(1.35, 1.02, 2.4, 48, 1, false);
+      const potMat = new THREE.MeshStandardMaterial({
+        color: 0x1e0b36,
+        roughness: 0.35,
+        metalness: 0.15
+      });
+      const potMesh = new THREE.Mesh(potGeo, potMat);
+      potGroup.add(potMesh);
+
+      // Faixa dourada / rótulo minimalista
+      const bandGeo = new THREE.CylinderGeometry(1.24, 1.13, 0.75, 48, 1, true);
+      const bandMat = new THREE.MeshStandardMaterial({
+        color: 0x4a156b,
+        roughness: 0.25,
+        metalness: 0.4,
+        side: THREE.DoubleSide
+      });
+      const bandMesh = new THREE.Mesh(bandGeo, bandMat);
+      bandMesh.position.y = 0.05;
+      potGroup.add(bandMesh);
+
+      // Borda superior do pote
+      const rimGeo = new THREE.TorusGeometry(1.35, 0.06, 16, 48);
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0xf7efe5, roughness: 0.3 });
+      const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+      rimMesh.rotation.x = Math.PI / 2;
+      rimMesh.position.y = 1.2;
+      potGroup.add(rimMesh);
+
+      // Massa de Açaí cremosa no topo do pote
+      const acaiTopGeo = new THREE.SphereGeometry(1.32, 32, 24, 0, Math.PI * 2, 0, Math.PI * 0.5);
+      const acaiMat = new THREE.MeshStandardMaterial({
+        color: 0x3b0d59,
+        roughness: 0.28,
+        metalness: 0.08
+      });
+      const acaiTop = new THREE.Mesh(acaiTopGeo, acaiMat);
+      acaiTop.scale.set(1, 0.42, 1);
+      acaiTop.position.y = 1.12;
+      potGroup.add(acaiTop);
+
+      // Língua / Fluxo de Açaí derramando (esculpida dinamicamente)
+      const pourGroup = new THREE.Group();
+      pourGroup.position.set(1.22, 1.15, 0);
+      potGroup.add(pourGroup);
+
+      const streamGeo = new THREE.CylinderGeometry(0.16, 0.38, 2.2, 24);
+      streamGeo.translate(0, -1.1, 0);
+      const streamMat = new THREE.MeshStandardMaterial({
+        color: 0x4c1273,
+        roughness: 0.18,
+        metalness: 0.1
+      });
+      const streamMesh = new THREE.Mesh(streamGeo, streamMat);
+      streamMesh.scale.set(0.1, 0.01, 0.1);
+      pourGroup.add(streamMesh);
+
+      // Gotas flutuantes (Açaí, Leite Condensado e Morango)
+      const droplets = [];
+      const dropColors = [0x4c1273, 0xf7efe5, 0xe63946, 0xe5b95c];
+      const dropGeo = new THREE.SphereGeometry(0.14, 18, 18);
+
+      for (let i = 0; i < 14; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: dropColors[i % dropColors.length],
+          roughness: 0.22
+        });
+        const drop = new THREE.Mesh(dropGeo, mat);
+        const angle = (i / 14) * Math.PI * 2;
+        const radius = 1.7 + (i % 3) * 0.45;
+        drop.userData = {
+          baseX: Math.cos(angle) * radius,
+          baseY: (Math.sin(i * 1.7) * 1.3),
+          baseZ: Math.sin(angle) * radius,
+          speed: 0.8 + (i % 4) * 0.25,
+          scale: 0.55 + (i % 3) * 0.35
+        };
+        drop.position.set(drop.userData.baseX, drop.userData.baseY, drop.userData.baseZ);
+        drop.scale.setScalar(drop.userData.scale);
+        scene.add(drop);
+        droplets.push(drop);
+      }
+
+      // Posição inicial elegante
+      potGroup.rotation.set(0.18, -0.4, -0.12);
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Coreografia ligada ao Scroll via GSAP ScrollTrigger
+      if (!prefersReducedMotion && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const scrollCaption = document.getElementById("scroll-caption");
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#hero-stage",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.8,
+            onUpdate: (self) => {
+              window.__acaiScrollDriven = self.progress > 0.001;
+              if (!scrollCaption) return;
+              if (self.progress < 0.25) {
+                scrollCaption.textContent = "Role a página para inclinar o pote 3D";
+              } else if (self.progress < 0.75) {
+                scrollCaption.textContent = "Derramando polpa cremosa do Pará...";
+              } else {
+                scrollCaption.textContent = "Agora monte o seu copo logo abaixo ↓";
+              }
+            }
+          }
+        });
+
+        tl.to(potGroup.rotation, {
+          y: Math.PI * 1.35,
+          z: -0.92,
+          x: 0.28,
+          ease: "none"
+        }, 0)
+        .to(potGroup.position, {
+          x: -0.45,
+          y: 0.25,
+          ease: "none"
+        }, 0)
+        .to(streamMesh.scale, {
+          x: 1,
+          y: 1.15,
+          z: 1,
+          ease: "power2.inOut"
+        }, 0.22)
+        .to(streamMesh.rotation, {
+          z: 0.92,
+          ease: "none"
+        }, 0.22);
+      }
+
+      // Interação sutil com ponteiro/toque
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      window.addEventListener("pointermove", (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.45;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+      }, { passive: true });
+
+      // Loop de renderização otimizado
+      let clock = new THREE.Clock();
+      let isHeroVisible = true;
+
+      const observer = new IntersectionObserver((entries) => {
+        isHeroVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      observer.observe(document.getElementById("hero-stage"));
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isHeroVisible) return;
+
+        const elapsed = clock.getElapsedTime();
+        if (!prefersReducedMotion && !window.__acaiScrollDriven) potGroup.position.y = Math.sin(elapsed * 1.8) * 0.045;
+        camera.position.x += (targetMouseX - camera.position.x) * 0.05;
+        camera.position.y += (0.4 - targetMouseY - camera.position.y) * 0.05;
+        camera.lookAt(0, 0, 0);
+
+        droplets.forEach((d, idx) => {
+          d.position.y = d.userData.baseY + Math.sin(elapsed * d.userData.speed + idx) * 0.22;
+        });
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    /* ==========================================================================
+       3. RENDERIZADOR DO COPO TRANSPARENTE EM CAMADAS (CANVAS 2D DE ALTA DEFINIÇÃO)
+       ========================================================================== */
+    function drawCupOnCanvas(canvas, layersTopToBottom, sizeKey, isStoryMode = false, preserveBackground = false) {
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      if (!preserveBackground) ctx.clearRect(0, 0, w, h);
+
+      const sizeCfg = SIZES[sizeKey];
+      const maxSlots = sizeCfg.maxLayers;
+
+      // Geometria do copo transparente
+      const centerX = w / 2;
+      const topY = isStoryMode ? h * 0.31 : 95;
+      const bottomY = isStoryMode ? h * 0.67 : h - 55;
+      const cupHeight = bottomY - topY;
+      const topRadius = isStoryMode ? 175 : 138;
+      const bottomRadius = isStoryMode ? 122 : 96;
+
+      // Sombra de contato no chão
+      const shadowGrad = ctx.createRadialGradient(centerX, bottomY + 14, 10, centerX, bottomY + 14, bottomRadius * 1.3);
+      shadowGrad.addColorStop(0, "rgba(0,0,0,0.65)");
+      shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = shadowGrad;
+      ctx.beginPath();
+      ctx.ellipse(centerX, bottomY + 14, bottomRadius * 1.25, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Caminho trapezoidal arredondado do interior do copo
+      function traceCupPath(inset = 0) {
+        const tY = topY + inset;
+        const bY = bottomY - inset;
+        const tR = topRadius - inset;
+        const bR = bottomRadius - inset;
+        const corner = 22;
+
+        ctx.beginPath();
+        ctx.moveTo(centerX - tR, tY);
+        ctx.lineTo(centerX + tR, tY);
+        ctx.lineTo(centerX + bR, bY - corner);
+        ctx.quadraticCurveTo(centerX + bR, bY, centerX + bR - corner, bY);
+        ctx.lineTo(centerX - bR + corner, bY);
+        ctx.quadraticCurveTo(centerX - bR, bY, centerX - bR, bY - corner);
+        ctx.closePath();
+      }
+
+      // Fundo translúcido do copo vazio
+      ctx.save();
+      traceCupPath(0);
+      const glassBg = ctx.createLinearGradient(centerX - topRadius, topY, centerX + topRadius, bottomY);
+      glassBg.addColorStop(0, "rgba(255, 255, 255, 0.11)");
+      glassBg.addColorStop(0.5, "rgba(255, 255, 255, 0.04)");
+      glassBg.addColorStop(1, "rgba(255, 255, 255, 0.14)");
+      ctx.fillStyle = glassBg;
+      ctx.fill();
+      ctx.restore();
+
+      // Desenhar camadas de BAIXO para CIMA
+      const bottomToTop = [...layersTopToBottom].reverse();
+      const slotHeight = (cupHeight - 16) / maxSlots;
+
+      ctx.save();
+      traceCupPath(5);
+      ctx.clip();
+
+      bottomToTop.forEach((layerObj, idx) => {
+        const ing = INGREDIENTS.find(i => i.id === layerObj.ingredientId);
+        if (!ing) return;
+
+        const yBottom = bottomY - 5 - idx * slotHeight;
+        const yTop = yBottom - slotHeight - 2;
+
+        // Gradiente cilíndrico para dar volume 3D à camada
+        const layerGrad = ctx.createLinearGradient(centerX - topRadius, yTop, centerX + topRadius, yTop);
+        layerGrad.addColorStop(0, ing.color2);
+        layerGrad.addColorStop(0.32, ing.color);
+        layerGrad.addColorStop(0.72, ing.color);
+        layerGrad.addColorStop(1, ing.color2);
+
+        ctx.fillStyle = layerGrad;
+        ctx.beginPath();
+        ctx.moveTo(centerX - topRadius - 10, yBottom + 6);
+
+        // Onda orgânica na interface entre camadas
+        const waves = 6;
+        const step = ((topRadius + 10) * 2) / waves;
+        for (let s = 0; s <= waves; s++) {
+          const wx = (centerX - topRadius - 10) + s * step;
+          const wy = yTop + Math.sin(s * 1.4 + idx) * 4.5;
+          if (s === 0) ctx.lineTo(wx, wy);
+          else ctx.quadraticCurveTo(wx - step * 0.5, wy + (s % 2 === 0 ? 4 : -4), wx, wy);
+        }
+
+        ctx.lineTo(centerX + topRadius + 10, yBottom + 6);
+        ctx.closePath();
+        ctx.fill();
+
+        // Texturas específicas por tipo de ingrediente
+        if (ing.texture === "chunks") {
+          // Pedaços visíveis (morango, banana, kiwi)
+          ctx.fillStyle = "rgba(255,255,255,0.22)";
+          for (let p = 0; p < 7; p++) {
+            const px = centerX - bottomRadius * 0.75 + ((p * 47 + idx * 19) % (bottomRadius * 1.5));
+            const py = yTop + slotHeight * 0.35 + ((p * 13) % (slotHeight * 0.45));
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(px, py, 16, 11, 5); else ctx.rect(px, py, 16, 11);
+            ctx.fill();
+          }
+        } else if (ing.texture === "crunch" || ing.texture === "powder") {
+          // Grânulos crocantes / pó
+          ctx.fillStyle = "rgba(255,255,255,0.28)";
+          for (let g = 0; g < 18; g++) {
+            const gx = centerX - bottomRadius * 0.8 + ((g * 31 + idx * 23) % (bottomRadius * 1.6));
+            const gy = yTop + 6 + ((g * 17) % Math.max(10, slotHeight - 8));
+            ctx.beginPath();
+            ctx.arc(gx, gy, ing.texture === "crunch" ? 3 : 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      });
+
+      ctx.restore();
+
+      // Reflexos especulares do plástico transparente por cima das camadas
+      ctx.save();
+      traceCupPath(0);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+      ctx.stroke();
+
+      // Brilho vertical esquerdo (efeito copo cristal)
+      const shineGrad = ctx.createLinearGradient(centerX - topRadius * 0.78, topY, centerX - topRadius * 0.42, topY);
+      shineGrad.addColorStop(0, "rgba(255,255,255,0.26)");
+      shineGrad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = shineGrad;
+      ctx.beginPath();
+      ctx.moveTo(centerX - topRadius * 0.78, topY + 12);
+      ctx.lineTo(centerX - topRadius * 0.48, topY + 12);
+      ctx.lineTo(centerX - bottomRadius * 0.44, bottomY - 16);
+      ctx.lineTo(centerX - bottomRadius * 0.74, bottomY - 16);
+      ctx.closePath();
+      ctx.fill();
+
+      // Tampa / Aro superior elíptico do copo
+      ctx.beginPath();
+      ctx.ellipse(centerX, topY, topRadius + 4, 15, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ==========================================================================
+       4. LÓGICA DO MONTADOR, DRAG-AND-DROP, PREÇO AO VIVO E UPSELL
+       ========================================================================== */
+    const formatBRL = (val) => val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function calculateTotal() {
+      const base = SIZES[state.size].basePrice;
+      const layersSum = state.layers.reduce((acc, item) => {
+        const ing = INGREDIENTS.find(i => i.id === item.ingredientId);
+        return acc + (ing ? ing.price : 0);
+      }, 0);
+      return base + layersSum;
+    }
+
+    function renderIngredients() {
+      const grid = document.getElementById("ingredients-grid");
+      const filtered = state.activeCategory === "all"
+        ? INGREDIENTS
+        : INGREDIENTS.filter(i => i.category === state.activeCategory);
+
+      grid.innerHTML = filtered.map(ing => `
+        <button type="button" class="ing-card" data-add="${ing.id}">
+          <span class="ing-add-icon">+</span>
+          <div class="ing-swatch" style="background: linear-gradient(135deg, ${ing.color}, ${ing.color2});">
+            ${ing.emoji}
+          </div>
+          <div class="ing-info">
+            <strong>${ing.name}</strong>
+            <span class="ing-price">+ ${formatBRL(ing.price)}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function renderLayersList() {
+      const list = document.getElementById("layers-list");
+      if (state.layers.length === 0) {
+        list.innerHTML = `<li class="empty-layers">Seu copo está vazio.<br/>Toque nos ingredientes ao lado para criar a primeira camada.</li>`;
+        return;
+      }
+
+      list.innerHTML = state.layers.map((layer, index) => {
+        const ing = INGREDIENTS.find(i => i.id === layer.ingredientId);
+        return `
+          <li class="layer-item" data-uid="${layer.uid}">
+            <span class="drag-handle" aria-hidden="true">⋮⋮</span>
+            <span class="layer-num">${index + 1}</span>
+            <span class="layer-color-pill" style="background:${ing.color};"></span>
+            <div class="layer-details">
+              <strong>${ing.emoji} ${ing.name}</strong>
+              <span>+ ${formatBRL(ing.price)}</span>
+            </div>
+            <button type="button" class="layer-remove" data-remove="${layer.uid}" aria-label="Remover camada ${ing.name}">✕</button>
+          </li>
+        `;
+      }).join("");
+    }
+
+    function updateUI() {
+      const sizeCfg = SIZES[state.size];
+      const count = state.layers.length;
+      const max = sizeCfg.maxLayers;
+      const pct = Math.min(100, Math.round((count / max) * 100));
+
+      // Atualiza botões de tamanho
+      document.querySelectorAll(".size-btn").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.size) === state.size);
+      });
+
+      document.getElementById("cup-size-badge").textContent = `Copo ${sizeCfg.label}`;
+      document.getElementById("capacity-label").textContent = `Capacidade: ${count} / ${max} camadas`;
+      document.getElementById("capacity-percent").textContent = `${pct}%`;
+
+      const fill = document.getElementById("capacity-fill");
+      fill.style.width = `${pct}%`;
+      fill.classList.toggle("full", count >= max);
+
+      // Atualiza preço com micro-animação
+      const totalEl = document.getElementById("total-price");
+      totalEl.textContent = formatBRL(calculateTotal());
+      if (typeof gsap !== "undefined") {
+        gsap.fromTo(totalEl, { scale: 1.08 }, { scale: 1, duration: 0.25, ease: "back.out(2)" });
+      }
+
+      renderLayersList();
+      const cupCanvas = document.getElementById("cup-visualizer");
+      drawCupOnCanvas(cupCanvas, state.layers, state.size, false);
+    }
+
+    function triggerUpsellIfNeeded() {
+      const sizeCfg = SIZES[state.size];
+      if (state.layers.length >= sizeCfg.maxLayers && sizeCfg.nextSize) {
+        const nextCfg = SIZES[sizeCfg.nextSize];
+        document.getElementById("upsell-from").textContent = `${sizeCfg.label} (${sizeCfg.maxLayers} camadas)`;
+        document.getElementById("upsell-to").textContent = `${nextCfg.label} (${nextCfg.maxLayers} camadas)`;
+        document.getElementById("upsell-modal").classList.add("open");
+      }
+    }
+
+    function addLayer(ingredientId) {
+      const max = SIZES[state.size].maxLayers;
+      if (state.layers.length >= max) {
+        if (SIZES[state.size].nextSize) {
+          triggerUpsellIfNeeded();
+        } else {
+          showToast("Copo de 700ml cheio! Remova ou reordene uma camada.");
+        }
+        return;
+      }
+
+      // Adiciona sempre no TOPO do copo (índice 0)
+      state.layers.unshift({
+        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        ingredientId
+      });
+
+      updateUI();
+
+      // Dispara upsell imediatamente quando o copo acaba de encher
+      if (state.layers.length === max && SIZES[state.size].nextSize) {
+        setTimeout(triggerUpsellIfNeeded, 320);
+      }
+    }
+
+    function applyPresetRecipe() {
+      state.size = 300;
+      state.layers = PRESET_RECIPE.map((id, idx) => ({
+        uid: `preset-${idx}-${Date.now()}`,
+        ingredientId: id
+      }));
+      updateUI();
+    }
+
+    /* ==========================================================================
+       5. GERADOR DE IMAGEM COMPARTILHÁVEL PARA STORIES (1080x1920)
+       ========================================================================== */
+    function generateStoryDataURL() {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = 1080;
+      offscreen.height = 1920;
+      const ctx = offscreen.getContext("2d");
+
+      // Fundo editorial escuro profundo
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      bgGrad.addColorStop(0, "#12071F");
+      bgGrad.addColorStop(0.5, "#260E42");
+      bgGrad.addColorStop(1, "#0B0611");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Halo luminoso atrás do copo
+      const glow = ctx.createRadialGradient(540, 920, 60, 540, 920, 480);
+      glow.addColorStop(0, "rgba(168, 85, 247, 0.42)");
+      glow.addColorStop(1, "rgba(11, 6, 17, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 300, 1080, 1200);
+
+      // Cabeçalho do Story
+      ctx.fillStyle = "#E5B95C";
+      ctx.font = "700 32px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("MEU RITUAL EXCLUSIVO", 540, 190);
+
+      ctx.fillStyle = "#F7EFE5";
+      ctx.font = "800 76px 'Syne', sans-serif";
+      ctx.fillText(STORE_CONFIG.name, 540, 280);
+
+      // Desenha o copo montado no centro
+      drawCupOnCanvas(offscreen, state.layers, state.size, true, true);
+
+      // Lista das camadas no rodapé do card
+      ctx.fillStyle = "rgba(21, 12, 33, 0.85)";
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(110, 1340, 860, 380, 36); else ctx.rect(110, 1340, 860, 380);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(247, 239, 229, 0.16)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#E5B95C";
+      ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`COPO ${SIZES[state.size].label.toUpperCase()} • ${state.layers.length} CAMADAS`, 540, 1405);
+
+      ctx.fillStyle = "#F7EFE5";
+      ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+      const previewLayers = state.layers.slice(0, 6);
+      previewLayers.forEach((l, idx) => {
+        const ing = INGREDIENTS.find(i => i.id === l.ingredientId);
+        const text = `${idx + 1}. ${ing.emoji} ${ing.name}`;
+        ctx.fillText(text, 540, 1460 + idx * 42);
+      });
+
+      if (state.layers.length > 6) {
+        ctx.fillStyle = "#B8A9C9";
+        ctx.fillText(`+ ${state.layers.length - 6} camadas extras...`, 540, 1710);
+      }
+
+      ctx.fillStyle = "#B8A9C9";
+      ctx.font = "600 28px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`Monte o seu • ${STORE_CONFIG.instagramHandle}`, 540, 1810);
+
+      return offscreen.toDataURL("image/png");
+    }
+
+    /* ==========================================================================
+       6. CARDÁPIO, SACOLA, CHECKOUT, PIX E PEDIDO NUMERADO
+       ========================================================================== */
+    const PEDIDOS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxvjPFPakhfytCP7onTqMhGrrkPEPUNeUiQ6zyABuC_S4-5Z109OZh4Vkf__2gy6as4/exec";
+    const PIX_KEY = "96a7af7f-2a00-4abb-950e-0f891fc9b9bb";
+    const DELIVERY_FEE = 6;
+    const FREE_DELIVERY_FROM = 60;
+    const MENU_ITEMS = [
+      {id:"ritual-classico",name:"Ritual Clássico 300ml",price:24.90,desc:"Açaí puro, leite condensado, leite Ninho em pó e morango fresco em camadas.",img:"https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=1200&auto=format&fit=crop",alt:"Bowl de açaí com frutas e granola"},
+      {id:"ninho-supremo",name:"Ninho Supremo 500ml",price:34.90,desc:"Açaí, creme de leite Ninho, Ninho em pó, banana e granola crocante de mel.",img:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?q=80&w=1200&auto=format&fit=crop",alt:"Bowl de frutas frescas coloridas"},
+      {id:"cupuacu-casa",name:"Cupuaçu da Casa 500ml",price:32.90,desc:"Camadas de açaí e creme de cupuaçu com kiwi, morango e leite condensado.",img:"https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=1200&auto=format&fit=crop",alt:"Copos de smoothie de frutas vermelhas"},
+      {id:"frutas-para",name:"Frutas do Pará 700ml",price:42.90,desc:"Copo grande com açaí, morango, banana, kiwi, granola e calda de leite condensado.",img:"https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?q=80&w=1200&auto=format&fit=crop",alt:"Smoothie roxo de frutas em jarra"},
+      {id:"choco-ritual",name:"Choco Ritual 500ml",price:36.90,desc:"Açaí, creme de avelã, paçoca triturada e chocoball crocante.",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop",alt:"Sobremesa gelada com chocolate"},
+      {id:"copo-kids",name:"Copo Kids 300ml",price:19.90,desc:"Açaí cremoso, banana, leite Ninho em pó e granola em versão menor.",img:"https://images.unsplash.com/photo-1488900128323-21503983a07e?q=80&w=1200&auto=format&fit=crop",alt:"Picolés roxos de frutas vermelhas"}
+    ];
+
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("acai-ritual-cart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (_) { cart = []; }
+    let lastOrder = null;
+
+    function saveCart(){ try{localStorage.setItem("acai-ritual-cart",JSON.stringify(cart));}catch(_){} }
+    function cartSubtotal(){ return cart.reduce((sum,item)=>sum+item.price*item.qty,0); }
+    function deliveryFee(){ const d=document.getElementById("customer-delivery"); if(!d||d.value!=="Delivery") return 0; return cartSubtotal()>=FREE_DELIVERY_FROM?0:DELIVERY_FEE; }
+    function orderTotal(){ return cartSubtotal()+deliveryFee(); }
+    function escapeHtml(value){ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+    function renderMenu(){
+      document.getElementById("menu-grid").innerHTML=MENU_ITEMS.map(item=>`
+        <article class="menu-card">
+          <img src="${item.img}" alt="${escapeHtml(item.alt)}" loading="lazy">
+          <div class="menu-card-body"><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.desc)}</p>
+          <div class="menu-card-foot"><span class="menu-price">${formatBRL(item.price)}</span><button type="button" class="add-product" data-product="${item.id}">Adicionar</button></div></div>
+        </article>`).join("");
+    }
+
+    function renderCart(){
+      const count=cart.reduce((n,i)=>n+i.qty,0);
+      document.getElementById("cart-count").textContent=count;
+      const wrap=document.getElementById("cart-items");
+      if(!cart.length){ wrap.innerHTML='<div class="cart-empty">Sua sacola está vazia.<br>Monte um copo ou escolha um clássico do cardápio.</div>'; }
+      else wrap.innerHTML=cart.map(item=>`
+        <article class="cart-item"><div class="cart-item-top"><strong>${escapeHtml(item.name)}</strong><strong>${formatBRL(item.price*item.qty)}</strong></div>
+        ${item.details?`<small>${escapeHtml(item.details)}</small>`:""}
+        <div class="qty-controls"><button type="button" data-qty="-1" data-id="${item.id}" aria-label="Diminuir quantidade">−</button><strong>${item.qty}</strong><button type="button" data-qty="1" data-id="${item.id}" aria-label="Aumentar quantidade">+</button><button type="button" class="remove-item" data-remove-item="${item.id}">Remover</button></div></article>`).join("");
+      document.getElementById("cart-subtotal").textContent=formatBRL(cartSubtotal());
+      document.getElementById("cart-delivery-label").textContent=cartSubtotal()>=FREE_DELIVERY_FROM?"Grátis no delivery":"R$ 6,00 no delivery";
+      updateCheckoutSummary(); saveCart();
+    }
+
+    function addToCart(item){
+      const existing=cart.find(i=>i.id===item.id);
+      if(existing) existing.qty+=1; else cart.push({...item,qty:1});
+      renderCart(); showToast(`${item.name} entrou na sacola.`);
+    }
+    function builderCartItem(){
+      const layers=state.layers.map((l,idx)=>{const ing=INGREDIENTS.find(i=>i.id===l.ingredientId);return `${idx+1}. ${ing.name}`;}).join("\n");
+      return {id:`montado-${Date.now()}`,name:`Copo montado ${SIZES[state.size].label}`,price:calculateTotal(),details:`Camadas do topo para o fundo:\n${layers}`};
+    }
+    function openCart(){document.getElementById("cart-drawer").classList.add("open");document.getElementById("cart-backdrop").classList.add("open");document.getElementById("cart-drawer").setAttribute("aria-hidden","false");}
+    function closeCart(){document.getElementById("cart-drawer").classList.remove("open");document.getElementById("cart-backdrop").classList.remove("open");document.getElementById("cart-drawer").setAttribute("aria-hidden","true");}
+    function updateCheckoutSummary(){
+      const sub=document.getElementById("checkout-subtotal"); if(!sub) return;
+      sub.textContent=formatBRL(cartSubtotal());
+      document.getElementById("checkout-delivery").textContent=formatBRL(deliveryFee());
+      document.getElementById("checkout-total").textContent=formatBRL(orderTotal());
+    }
+    function openCheckout(fromBuilder=false){
+      if(fromBuilder){
+        if(!state.layers.length){showToast("Monte pelo menos 1 camada antes de pedir.");return;}
+        const item=builderCartItem();
+        if(!cart.some(i=>i.name===item.name&&i.details===item.details&&i.price===item.price)) addToCart(item);
+      }
+      if(!cart.length){showToast("Sua sacola está vazia.");return;}
+      closeCart();
+      document.getElementById("checkout-form-wrap").style.display="block";
+      document.getElementById("order-confirmation").classList.remove("open");
+      document.getElementById("pix-panel").classList.remove("open");
+      updateCheckoutSummary();
+      document.getElementById("order-modal").classList.add("open");
+    }
+
+    function emvField(id,value){return id+String(value.length).padStart(2,"0")+value;}
+    function crc16(payload){
+      let crc=0xFFFF;
+      for(let i=0;i<payload.length;i++){crc^=payload.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}
+      return crc.toString(16).toUpperCase().padStart(4,"0");
+    }
+    function buildPixPayload(amount,txid){
+      const merchant=emvField("00","br.gov.bcb.pix")+emvField("01",PIX_KEY);
+      const additional=emvField("05",txid);
+      const partial=emvField("00","01")+emvField("26",merchant)+emvField("52","0000")+emvField("53","986")+emvField("54",amount.toFixed(2))+emvField("58","BR")+emvField("59","ISAC GONCALVES DA SILVA")+emvField("60","NOVA IGUACU")+emvField("62",additional)+"6304";
+      return partial+crc16(partial);
+    }
+    function makeTxid(){return ("ACAI"+Date.now().toString(36)).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,25);}
+
+    function collectCustomer(){
+      const delivery=document.getElementById("customer-delivery").value;
+      const address=delivery==="Delivery"?`${document.getElementById("customer-street").value.trim()}, ${document.getElementById("customer-number").value.trim()} - ${document.getElementById("customer-neighborhood").value.trim()} - CEP ${document.getElementById("customer-cep").value.trim()}`:"Retirada na loja";
+      return {nome:document.getElementById("customer-name").value.trim(),email:document.getElementById("customer-email").value.trim(),telefone:document.getElementById("customer-phone").value.trim(),endereco:address,entrega:delivery,observacao:document.getElementById("customer-notes").value.trim(),pagamento:document.getElementById("customer-payment").value};
+    }
+    function validateCheckout(){
+      const delivery=document.getElementById("customer-delivery").value;
+      const checks=[
+        ["customer-name",v=>v.trim().length>=2],["customer-email",v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],
+        ["customer-phone",v=>v.replace(/\D/g,"").length>=10]
+      ];
+      if(delivery==="Delivery") checks.push(["customer-street",v=>v.trim().length>=3],["customer-number",v=>v.trim().length>=1],["customer-neighborhood",v=>v.trim().length>=2],["customer-cep",v=>v.replace(/\D/g,"").length===8]);
+      let first=null;
+      checks.forEach(([id,fn])=>{const el=document.getElementById(id);const ok=fn(el.value);el.closest(".form-group").classList.toggle("invalid",!ok);if(!ok&&!first)first=el;});
+      if(first){first.focus();showToast("Confira os campos destacados.");return false;}
+      return true;
+    }
+    function orderItemsPayload(){return cart.map(i=>({nome:i.details?`${i.name}\n${i.details}`:i.name,qtd:i.qty,preco:Number(i.price.toFixed(2))}));}
+    function whatsappMessage(order){
+      const items=order.itens.map(i=>`• ${i.qtd}x ${i.nome} — ${formatBRL(i.preco*i.qtd)}`).join("\n");
+      return [`*NOVO PEDIDO — ${STORE_CONFIG.name}*`,`Pedido: ${order.txid}`,`Cliente: ${order.cliente.nome}`,`WhatsApp: ${order.cliente.telefone}`,"",items,"",`Entrega: ${order.cliente.entrega}`,`Endereço: ${order.cliente.endereco}`,order.cliente.observacao?`Observação: ${order.cliente.observacao}`:"",`Pagamento: ${order.cliente.pagamento}`,`Total: *${formatBRL(order.total)}*`].filter(Boolean).join("\n");
+    }
+    async function submitOrder(){
+      if(!cart.length){showToast("Sua sacola está vazia.");return;}
+      if(!validateCheckout())return;
+      const txid=makeTxid(); const total=Number(orderTotal().toFixed(2)); const cliente=collectCustomer();
+      const pixPayload=cliente.pagamento==="Pix"?buildPixPayload(total,txid):"";
+      lastOrder={loja:"Açaí Ritual",txid,cliente,itens:orderItemsPayload(),total,pagamento:cliente.pagamento,pixPayload};
+      const btn=document.getElementById("btn-submit-order"); btn.disabled=true; btn.textContent="Registrando pedido...";
+      try{
+        await fetch(PEDIDOS_ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(lastOrder)});
+      }catch(_){ /* WhatsApp continua como canal de confirmação */ }
+      btn.disabled=false; btn.textContent="Confirmar pedido";
+      if(pixPayload){
+        document.getElementById("pix-code").value=pixPayload;
+        const qr=qrcode(0,"M"); qr.addData(pixPayload); qr.make();
+        document.getElementById("pix-qr").innerHTML=qr.createSvgTag({cellSize:5,margin:0,scalable:true});
+        document.getElementById("pix-panel").classList.add("open");
+        document.getElementById("pix-panel").scrollIntoView({behavior:"smooth",block:"center"});
+        showToast("Pedido registrado. Pague o Pix para confirmar.");
+      }else{
+        showConfirmation();
+      }
+      cart=[]; renderCart();
+    }
+    function showConfirmation(){
+      if(!lastOrder)return;
+      document.getElementById("checkout-form-wrap").style.display="none";
+      document.getElementById("confirmation-text").textContent=`Pedido ${lastOrder.txid} • Total ${formatBRL(lastOrder.total)}. ${lastOrder.pagamento==="Pix"?"Após o pagamento, envie o comprovante no WhatsApp. O comprovante de venda será enviado ao seu e-mail após a confirmação.":"Envie o resumo no WhatsApp para confirmarmos o preparo."}`;
+      document.getElementById("order-confirmation").classList.add("open");
+    }
+    function sendOrderToWhatsApp(){
+      if(lastOrder && !cart.length){window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(whatsappMessage(lastOrder))}`,"_blank","noopener,noreferrer");return;}
+      if(!cart.length){showToast("Sua sacola está vazia.");return;}
+      if(!validateCheckout())return;
+      const cliente=collectCustomer();
+      const order={loja:"Açaí Ritual",txid:makeTxid(),cliente,itens:orderItemsPayload(),total:Number(orderTotal().toFixed(2))};
+      lastOrder=order;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(whatsappMessage(order))}`,"_blank","noopener,noreferrer");
+    }
+
+    /* ==========================================================================
+       7. INICIALIZAÇÃO DE EVENTOS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initThreeHero();
+      renderIngredients();
+      renderMenu();
+      renderCart();
+      applyPresetRecipe();
+
+      // Inicializa SortableJS para arrastar e reordenar camadas (desktop + toque)
+      const layersListEl = document.getElementById("layers-list");
+      if (typeof Sortable !== "undefined") {
+        new Sortable(layersListEl, {
+          animation: 180,
+          draggable: ".layer-item",
+          filter: ".layer-remove",
+          preventOnFilter: false,
+          ghostClass: "sortable-ghost",
+          chosenClass: "sortable-chosen",
+          onEnd: (evt) => {
+            if (evt.oldIndex === evt.newIndex) return;
+            const movedItem = state.layers.splice(evt.oldIndex, 1)[0];
+            state.layers.splice(evt.newIndex, 0, movedItem);
+            updateUI();
+            showToast("Ordem das camadas atualizada!");
+          }
+        });
+      }
+
+      // Filtro de categorias
+      document.querySelectorAll(".cat-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          state.activeCategory = tab.dataset.cat;
+          renderIngredients();
+        });
+      });
+
+      // Adicionar ingrediente ao clicar no card
+      document.getElementById("ingredients-grid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-add]");
+        if (!card) return;
+        addLayer(card.dataset.add);
+      });
+
+      // Remover camada individual
+      layersListEl.addEventListener("click", (e) => {
+        const removeBtn = e.target.closest("[data-remove]");
+        if (!removeBtn) return;
+        const uid = removeBtn.dataset.remove;
+        state.layers = state.layers.filter(l => l.uid !== uid);
+        updateUI();
+      });
+
+      // Troca de tamanho manual
+      document.querySelectorAll(".size-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const newSize = Number(btn.dataset.size);
+          const newMax = SIZES[newSize].maxLayers;
+          if (state.layers.length > newMax) {
+            state.layers = state.layers.slice(0, newMax);
+            showToast(`Ajustado para ${newMax} camadas do copo ${newSize}ml.`);
+          }
+          state.size = newSize;
+          updateUI();
+        });
+      });
+
+      // Aceitar Upsell de tamanho
+      document.getElementById("btn-accept-upsell").addEventListener("click", () => {
+        const nextSize = SIZES[state.size].nextSize;
+        if (nextSize) {
+          state.size = nextSize;
+          updateUI();
+          showToast(`Copo evoluído para ${SIZES[nextSize].label}! Adicione mais camadas.`);
+        }
+        document.getElementById("upsell-modal").classList.remove("open");
+      });
+
+      // Botões rápidos (Preset e Limpar)
+      document.getElementById("btn-preset").addEventListener("click", () => {
+        applyPresetRecipe();
+        showToast("Receita clássica restaurada!");
+      });
+
+      document.getElementById("btn-clear").addEventListener("click", () => {
+        state.layers = [];
+        updateUI();
+      });
+
+      // Gerar e baixar imagem para Stories
+      let currentStoryDataUrl = "";
+      document.getElementById("btn-generate-story").addEventListener("click", () => {
+        if (state.layers.length === 0) {
+          showToast("Adicione pelo menos 1 camada antes de gerar o Story.");
+          return;
+        }
+        currentStoryDataUrl = generateStoryDataURL();
+        document.getElementById("story-preview-img").src = currentStoryDataUrl;
+        document.getElementById("story-modal").classList.add("open");
+      });
+
+      document.getElementById("btn-download-story").addEventListener("click", () => {
+        if (!currentStoryDataUrl) return;
+        const link = document.createElement("a");
+        link.download = `meu-acai-ritual-${state.size}ml.png`;
+        link.href = currentStoryDataUrl;
+        link.click();
+        showToast("Imagem salva! Poste nos seus Stories.");
+      });
+
+      // Sacola, cardápio e checkout
+      document.getElementById("menu-grid").addEventListener("click",(e)=>{
+        const btn=e.target.closest("[data-product]"); if(!btn)return;
+        const item=MENU_ITEMS.find(i=>i.id===btn.dataset.product);
+        addToCart({id:item.id,name:item.name,price:item.price,details:item.desc}); openCart();
+      });
+      document.getElementById("btn-add-builder").addEventListener("click",()=>{
+        if(!state.layers.length){showToast("Monte pelo menos 1 camada antes de adicionar.");return;}
+        addToCart(builderCartItem()); openCart();
+      });
+      document.getElementById("btn-open-cart").addEventListener("click",openCart);
+      document.getElementById("btn-close-cart").addEventListener("click",closeCart);
+      document.getElementById("cart-backdrop").addEventListener("click",closeCart);
+      document.getElementById("cart-items").addEventListener("click",(e)=>{
+        const qtyBtn=e.target.closest("[data-qty]"); const removeBtn=e.target.closest("[data-remove-item]");
+        if(qtyBtn){const item=cart.find(i=>i.id===qtyBtn.dataset.id); if(item){item.qty+=Number(qtyBtn.dataset.qty); if(item.qty<1)cart=cart.filter(i=>i.id!==item.id); renderCart();}}
+        if(removeBtn){cart=cart.filter(i=>i.id!==removeBtn.dataset.removeItem); renderCart();}
+      });
+      document.getElementById("btn-checkout").addEventListener("click",()=>openCheckout(false));
+      document.getElementById("btn-open-order").addEventListener("click",()=>openCheckout(true));
+      document.getElementById("customer-delivery").addEventListener("change",(e)=>{
+        document.getElementById("address-fields").style.display=e.target.value==="Delivery"?"block":"none";
+        updateCheckoutSummary();
+      });
+      document.getElementById("customer-phone").addEventListener("input",(e)=>{
+        let v=e.target.value.replace(/\D/g,"").slice(0,11);
+        if(v.length>6)v=`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`; else if(v.length>2)v=`(${v.slice(0,2)}) ${v.slice(2)}`; else if(v.length)v=`(${v}`;
+        e.target.value=v;
+      });
+      document.getElementById("customer-cep").addEventListener("input",(e)=>{
+        let v=e.target.value.replace(/\D/g,"").slice(0,8); if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5); e.target.value=v;
+      });
+      document.getElementById("checkout-form").addEventListener("submit",(e)=>{e.preventDefault();submitOrder();});
+      document.getElementById("btn-confirm-whatsapp").addEventListener("click",sendOrderToWhatsApp);
+      document.getElementById("btn-confirmation-whatsapp").addEventListener("click",sendOrderToWhatsApp);
+      document.getElementById("btn-pix-done").addEventListener("click",showConfirmation);
+      document.getElementById("btn-copy-pix").addEventListener("click",async()=>{
+        const code=document.getElementById("pix-code").value;
+        try{await navigator.clipboard.writeText(code);showToast("Código Pix copiado.");}
+        catch(_){document.getElementById("pix-code").select();document.execCommand("copy");showToast("Código Pix copiado.");}
+      });
+      document.addEventListener("keydown",(e)=>{
+        if(e.key!=="Escape")return;
+        closeCart();
+        document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));
+      });
+
+      // Fechar modais
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.close).classList.remove("open");
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
