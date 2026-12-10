@@ -1099,20 +1099,24 @@
     @media(max-width:560px){.header-cta{display:none}.hero-sticky{padding-top:76px}.canvas-3d-wrapper{height:38vh;min-height:260px}}
 
 
-    /* MONTADOR FOTO REAL: tigela vista de cima + peças fotográficas dos acompanhamentos */
-    .bowl-stage{position:relative;width:min(330px,86vw);aspect-ratio:1;margin:4px 0 14px}
-    .bowl-base{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 28px 44px rgba(0,0,0,.65),inset 0 0 0 6px rgba(247,239,229,.14)}
-    .bowl-base img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.38);display:block;transition:filter .4s ease}
-    .bowl-stage.is-empty .bowl-base img{filter:brightness(.62) saturate(.75)}
-    .bowl-rim{position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(247,239,229,.28);box-shadow:inset 0 0 34px rgba(0,0,0,.55);pointer-events:none;z-index:30}
-    .bowl-empty-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:31;background:rgba(11,6,17,.78);border:1px solid var(--border-subtle);color:var(--text-primary);padding:8px 14px;border-radius:var(--radius-pill);font-size:.8rem;font-weight:700;white-space:nowrap;pointer-events:none}
-    .topping-piece{position:absolute;transform:translate(-50%,-50%);border-radius:50%;transition:left .38s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.22,1,.36,1),width .38s ease;will-change:transform}
-    .topping-piece img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;
-      -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 98%);mask-image:radial-gradient(circle,#000 62%,transparent 98%);
-      filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
-    .topping-num{position:absolute;top:2%;right:2%;width:22px;height:22px;border-radius:50%;background:rgba(11,6,17,.88);border:1.5px solid var(--accent-gold);color:var(--accent-gold);font-size:.72rem;font-weight:800;display:grid;place-items:center;z-index:2}
-    .ing-photo{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 6px 14px rgba(0,0,0,.4)}
-    .layer-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(247,239,229,.25)}
+    /* MONTADOR V3: copo fotográfico em perspectiva + recortes reais com transparência */
+    .bowl-stage{position:relative;width:min(400px,92vw);aspect-ratio:1/0.88;margin:2px 0 10px}
+    .bowl-stage::before{content:"";position:absolute;left:8%;right:8%;bottom:1.5%;height:9%;border-radius:50%;
+      background:radial-gradient(ellipse at center,rgba(0,0,0,.72),transparent 68%);filter:blur(6px)}
+    .bowl-base{position:absolute;left:2%;bottom:0;width:96%;pointer-events:none}
+    .bowl-base img{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.55));transition:filter .4s ease}
+    .bowl-stage.is-empty .bowl-base img{filter:drop-shadow(0 22px 26px rgba(0,0,0,.55)) brightness(.82) saturate(.85)}
+    #toppings-layer{position:absolute;inset:0}
+    .topping-piece{position:absolute;margin:0;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scaleY(.86);
+      transition:left .38s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.22,1,.36,1),width .38s ease;will-change:transform;pointer-events:none}
+    .topping-piece img{width:100%;height:auto;display:block;filter:drop-shadow(5px 9px 7px rgba(0,0,0,.55))}
+    .topping-num{position:absolute;bottom:-6px;right:-3px;width:19px;height:19px;border-radius:50%;background:rgba(11,6,17,.82);
+      border:1.5px solid var(--accent-gold);color:var(--accent-gold);font-size:.66rem;font-weight:800;display:grid;place-items:center;z-index:2}
+    .bowl-empty-label{position:absolute;left:50%;top:35%;transform:translate(-50%,-50%);z-index:31;background:rgba(11,6,17,.78);
+      border:1px solid var(--border-subtle);color:var(--text-primary);padding:8px 14px;border-radius:var(--radius-pill);
+      font-size:.8rem;font-weight:700;white-space:nowrap;pointer-events:none}
+    .ing-photo{width:60px;height:52px;object-fit:contain;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+    .layer-photo{width:42px;height:36px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
     .photo-credit{font-size:.68rem;color:var(--text-secondary);opacity:.75;text-align:center;margin-top:2px}
 
     /* Respeito a prefers-reduced-motion */
@@ -1127,7 +1131,7 @@
   </style>
 </head>
 <body>
-  <!-- montador-foto-real-v2: tigela e acompanhamentos em fotos reais (Unsplash/Wikimedia) -->
+  <!-- montador-recortes-v3: copo em perspectiva e toppings em recortes fotográficos com transparência (assets/*.svg) -->
   <div class="noise-overlay" aria-hidden="true"></div>
   <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -1180,7 +1184,7 @@
         <div class="eyebrow">Ateliê Interativo</div>
         <h2>Seu copo, sua arquitetura.</h2>
       </div>
-      <p>Toque nos ingredientes e veja cada acompanhamento cair sobre a tigela em foto real. Depois, arraste as camadas para reorganizar a ordem.</p>
+      <p>Toque nos ingredientes e veja cada acompanhamento cair sobre o copo, em recorte fotográfico real. Depois, arraste as camadas para reorganizar a ordem.</p>
     </div>
 
     <div class="builder-grid">
@@ -1211,14 +1215,13 @@
           </div>
         </div>
 
-        <div class="bowl-stage is-empty" id="bowl-stage" role="img" aria-label="Tigela de açaí em foto real com os acompanhamentos escolhidos sobre a superfície">
+        <div class="bowl-stage is-empty" id="bowl-stage" role="img" aria-label="Copo de açaí em foto real, em perspectiva, com os acompanhamentos escolhidos sobre a superfície">
           <span class="cup-badge-float" id="cup-size-badge" style="z-index:32">Copo 300ml</span>
-          <div class="bowl-base"><img id="bowl-base-img" src="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=900&auto=format&fit=crop" alt="Tigela de açaí vista de cima, foto real" crossorigin="anonymous"></div>
+          <div class="bowl-base"><img id="bowl-base-img" src="assets/tigela.svg" alt="Copo de açaí cremoso em perspectiva, foto real recortada" width="756" height="564"></div>
           <div id="toppings-layer"></div>
-          <div class="bowl-rim"></div>
-          <span class="bowl-empty-label" id="bowl-empty-label">Tigela pronta — adicione camadas</span>
+          <span class="bowl-empty-label" id="bowl-empty-label">Copo pronto — adicione camadas</span>
         </div>
-        <p class="photo-credit">Fotos reais: Unsplash e Wikimedia Commons</p>
+        <p class="photo-credit">Recortes fotográficos reais: Wikimedia Commons, Unsplash e Openverse</p>
 
         <div class="cup-quick-actions">
           <button type="button" class="btn-ghost" id="btn-preset">↺ Receita Clássica</button>
@@ -1429,20 +1432,20 @@
       700: { label: "700 ml", basePrice: 16.00, maxLayers: 11, nextSize: null }
     };
 
-    const BOWL_BASE_IMG = "https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=900&auto=format&fit=crop";
+    const BOWL_BASE_IMG = "assets/tigela.svg";
     const INGREDIENTS = [
-      { id: "acai", name: "Açaí Puro Cremoso", category: "bases", price: 3.50, img: "https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?q=80&w=600&auto=format&fit=crop", alt: "Açaí roxo cremoso em foto real" },
-      { id: "cupuacu", name: "Creme de Cupuaçu", category: "bases", price: 4.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Theobroma%20grandiflorum%2C%20source%20of%20Cupulate%20Chocolate%20%289906147393%29.jpg?width=600", alt: "Fruto do cupuaçu aberto em foto real" },
-      { id: "creme-ninho", name: "Creme de Leite Ninho", category: "bases", price: 4.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Vanilla%20bean%20ice%20cream%20%283086700978%29.jpg?width=600", alt: "Creme branco aveludado em foto real" },
-      { id: "leite-cond", name: "Leite Condensado", category: "caldas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tin%20of%20condensed%20milk.jpg?width=600", alt: "Leite condensado em foto real" },
-      { id: "leite-ninho-po", name: "Leite Ninho em Pó", category: "caldas", price: 3.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Milk%20powder%20cropped.jpg?width=600", alt: "Leite em pó em foto real" },
-      { id: "nutella", name: "Creme de Avelã (Nutella)", category: "caldas", price: 5.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Crema%20di%20cioccolato.jpg?width=600", alt: "Creme de chocolate com avelã em foto real" },
-      { id: "morango", name: "Morango Fresco Picado", category: "frutas", price: 4.00, img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?q=80&w=600&auto=format&fit=crop", alt: "Morangos frescos em foto real" },
-      { id: "banana", name: "Banana Caramelizada", category: "frutas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Banana%20chips%20packets.jpg?width=600", alt: "Rodelas douradas de banana em foto real" },
-      { id: "kiwi", name: "Kiwi Fatiado", category: "frutas", price: 3.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kiwi%20%28Actinidia%20chinensis%29%201%20Luc%20Viatour.jpg?width=600", alt: "Kiwi fatiado em foto real" },
-      { id: "granola", name: "Granola Crocante Mel", category: "frutas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Granola%20Blueberry%20Top.jpg?width=600", alt: "Granola crocante em foto real" },
-      { id: "pacoca", name: "Paçoca Triturada", category: "caldas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Pa%C3%A7oca.jpg?width=600", alt: "Paçoca de amendoim em foto real" },
-      { id: "chocoball", name: "Chocoball Crocante", category: "frutas", price: 3.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate%20Balls.jpg?width=600", alt: "Bolinhas de chocolate em foto real" }
+      { id: "acai", name: "Açaí Puro Cremoso", category: "bases", price: 3.50, img: "assets/acai.svg", alt: "Recorte fotográfico de açaí cremoso", scale: 0.8 },
+      { id: "cupuacu", name: "Creme de Cupuaçu", category: "bases", price: 4.00, img: "assets/cupuacu.svg", alt: "Recorte fotográfico da polpa de cupuaçu", scale: 0.58 },
+      { id: "creme-ninho", name: "Creme de Leite Ninho", category: "bases", price: 4.50, img: "assets/creme-ninho.svg", alt: "Recorte fotográfico de creme branco", scale: 0.66 },
+      { id: "leite-cond", name: "Leite Condensado", category: "caldas", price: 2.50, img: "assets/leite-cond.svg", alt: "Recorte fotográfico de poça de leite condensado", scale: 1.08 },
+      { id: "leite-ninho-po", name: "Leite Ninho em Pó", category: "caldas", price: 3.00, img: "assets/leite-ninho-po.svg", alt: "Recorte fotográfico de monte de leite em pó", scale: 0.88 },
+      { id: "nutella", name: "Creme de Avelã (Nutella)", category: "caldas", price: 5.50, img: "assets/nutella.svg", alt: "Recorte fotográfico de creme de avelã", scale: 1.0 },
+      { id: "morango", name: "Morango Fresco Picado", category: "frutas", price: 4.00, img: "assets/morango.svg", alt: "Recorte fotográfico de morangos fatiados", scale: 0.98 },
+      { id: "banana", name: "Banana Caramelizada", category: "frutas", price: 2.50, img: "assets/banana.svg", alt: "Recorte fotográfico de rodelas de banana caramelizada", scale: 0.82 },
+      { id: "kiwi", name: "Kiwi Fatiado", category: "frutas", price: 3.50, img: "assets/kiwi.svg", alt: "Recorte fotográfico de kiwi fatiado", scale: 0.64 },
+      { id: "granola", name: "Granola Crocante Mel", category: "frutas", price: 2.50, img: "assets/granola.svg", alt: "Recorte fotográfico de monte de granola", scale: 1.0 },
+      { id: "pacoca", name: "Paçoca Triturada", category: "caldas", price: 2.50, img: "assets/pacoca.svg", alt: "Recorte fotográfico de paçoca triturada", scale: 0.88 },
+      { id: "chocoball", name: "Chocoball Crocante", category: "frutas", price: 3.00, img: "assets/chocoball.svg", alt: "Recorte fotográfico de bolinhas de chocolate", scale: 0.84 }
     ];
 
     // Receita clássica do vídeo (armazenada de CIMA para BAIXO na UI, invertida na física do copo)
@@ -1671,22 +1674,23 @@
     }
 
     /* ==========================================================================
-       3. MONTADOR FOTO REAL: TIGELA VISTA DE CIMA + PEÇAS FOTOGRÁFICAS
-       Cada camada é a foto real do ingrediente em máscara circular suave sobre
-       a superfície do açaí, com sombra, número da composição e queda via GSAP.
+       3. MONTADOR V3: COPO EM PERSPECTIVA + RECORTES FOTOGRÁFICOS COM ALPHA
+       Cada camada é o recorte real do ingrediente (assets/*.svg, WebP com
+       transparência) pousado sobre a superfície elíptica do copo, com sombra
+       deslocada, rotação/escala próprias, selo numerado e entrada voando (GSAP).
        ========================================================================== */
-    // Posições (x%, y%) sobre a tigela, do centro para a borda (fundo -> topo)
+    // Posições (x%, y%) sobre a superfície do copo, do centro para a borda (fundo -> topo)
     const TOPPING_SLOTS = [
-      [50,50],[32,34],[68,34],[32,67],[68,67],[50,26],[50,75],
-      [24,50],[76,50],[38,50],[62,52]
+      [50,36],[30,29],[70,29],[31,44],[69,44],[50,25],[50,47],
+      [19,37],[81,37],[40,38],[60,39]
     ];
+    const TOPPING_ROTS = [-7,9,-12,6,-5,14,-16,11,-9,4,-14];
     let pendingAnimUid = null;
     const photoCache = {};
     function loadPhoto(src) {
       if (!photoCache[src]) {
         photoCache[src] = new Promise((resolve) => {
           const img = new Image();
-          img.crossOrigin = "anonymous";
           img.onload = () => resolve(img);
           img.onerror = () => resolve(null);
           img.src = src;
@@ -1694,14 +1698,14 @@
       }
       return photoCache[src];
     }
-    // Pré-carrega base + ingredientes para o Stories desenhar as mesmas fotos
+    // Pré-carrega base + recortes para o Stories desenhar as mesmas imagens
     [BOWL_BASE_IMG, ...INGREDIENTS.map(i => i.img)].forEach(loadPhoto);
 
     function toppingSizePct(count) {
-      if (count <= 3) return 42;
-      if (count <= 5) return 37;
-      if (count <= 8) return 31;
-      return 27;
+      if (count <= 3) return 39;
+      if (count <= 5) return 38;
+      if (count <= 8) return 30;
+      return 26;
     }
 
     function renderBowl() {
@@ -1716,20 +1720,27 @@
       layer.innerHTML = bottomToTop.map((item, slotIdx) => {
         const ing = INGREDIENTS.find(i => i.id === item.ingredientId);
         const number = count - slotIdx; // 1 = topo, igual à lista numerada
-        const [x, y] = TOPPING_SLOTS[Math.min(slotIdx, TOPPING_SLOTS.length - 1)];
-        return `<figure class="topping-piece" data-uid="${item.uid}" title="${number}. ${ing.name}"
-          style="left:${x}%;top:${y}%;width:${size}%;z-index:${10 + slotIdx}">
-          <img src="${ing.img}" alt="${ing.alt}" crossorigin="anonymous" loading="lazy">
+        const slot = Math.min(slotIdx, TOPPING_SLOTS.length - 1);
+        const [x, y] = TOPPING_SLOTS[slot];
+        const rot = TOPPING_ROTS[slot];
+        const w = (size * (ing.scale || 1)).toFixed(1);
+        return `<figure class="topping-piece" data-uid="${item.uid}" data-rot="${rot}" data-fly="${((x - 50) * 1.4).toFixed(0)}" title="${number}. ${ing.name}"
+          style="left:${x}%;top:${y}%;width:${w}%;z-index:${10 + slotIdx};--rot:${rot}deg">
+          <img src="${ing.img}" alt="${ing.alt}" loading="lazy">
           <span class="topping-num">${number}</span>
         </figure>`;
       }).join("");
       if (pendingAnimUid && typeof gsap !== "undefined" &&
           !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const el = layer.querySelector(`[data-uid="${pendingAnimUid}"]`);
-        if (el) gsap.fromTo(el,
-          { y: -90, scale: 1.55, opacity: 0, rotation: -8 },
-          { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.55, ease: "bounce.out",
-            clearProps: "transform,opacity" });
+        if (el) {
+          const rot = parseFloat(el.dataset.rot || 0);
+          const fly = parseFloat(el.dataset.fly || 0);
+          gsap.fromTo(el,
+            { xPercent: -50, yPercent: -50, x: fly, y: -130, scale: 1.5, scaleY: 1.5, rotation: rot - 26, opacity: 0 },
+            { xPercent: -50, yPercent: -50, x: 0, y: 0, scale: 1, scaleY: 0.86, rotation: rot, opacity: 1,
+              duration: 0.62, ease: "bounce.out", clearProps: "transform,opacity" });
+        }
       }
       pendingAnimUid = null;
     }
@@ -1765,7 +1776,7 @@
       grid.innerHTML = filtered.map(ing => `
         <button type="button" class="ing-card" data-add="${ing.id}">
           <span class="ing-add-icon">+</span>
-          <img class="ing-photo" src="${ing.img}" alt="${ing.alt}" loading="lazy" crossorigin="anonymous">
+          <img class="ing-photo" src="${ing.img}" alt="${ing.alt}" loading="lazy">
           <div class="ing-info">
             <strong>${ing.name}</strong>
             <span class="ing-price">+ ${formatBRL(ing.price)}</span>
@@ -1787,7 +1798,7 @@
           <li class="layer-item" data-uid="${layer.uid}">
             <span class="drag-handle" aria-hidden="true">⋮⋮</span>
             <span class="layer-num">${index + 1}</span>
-            <img class="layer-photo" src="${ing.img}" alt="" loading="lazy" crossorigin="anonymous">
+            <img class="layer-photo" src="${ing.img}" alt="" loading="lazy">
             <div class="layer-details">
               <strong>${ing.name}</strong>
               <span>+ ${formatBRL(ing.price)}</span>
@@ -1872,57 +1883,52 @@
     }
 
 
-    // Stories: mesma tigela e mesmas fotos do montador, recortadas em círculo
+    // Stories: mesmo copo e mesmos recortes do montador, sem máscara circular
     async function drawBowlOnCanvas(ctx, cx, cy, radius) {
-      const base = await loadPhoto(BOWL_BASE_IMG);
+      const stageW = radius * 2.35, stageH = stageW * 0.88;
+      const ox = cx - stageW / 2, oy = cy - stageH / 2;
+      // sombra do copo
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 34;
-      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.closePath();
-      ctx.fillStyle = "#2B0942"; ctx.fill();
+      ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 30;
+      ctx.beginPath(); ctx.ellipse(cx, oy + stageH * 0.94, stageW * 0.38, stageH * 0.055, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(0,0,0,0.55)"; ctx.fill();
       ctx.restore();
-      ctx.save();
-      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.clip();
+      const base = await loadPhoto(BOWL_BASE_IMG);
       if (base) {
-        const scale = Math.max((radius * 2.76) / base.width, (radius * 2.76) / base.height);
-        const dw = base.width * scale, dh = base.height * scale;
-        ctx.drawImage(base, cx - dw / 2, cy - dh / 2, dw, dh);
+        const bw = stageW * 0.96, bh = bw * (base.height / base.width);
+        ctx.drawImage(base, ox + stageW * 0.02, oy + stageH - bh, bw, bh);
       }
       const count = state.layers.length;
-      const pieceR = radius * toppingSizePct(count) / 100;
+      const sizePct = toppingSizePct(count);
       const bottomToTop = [...state.layers].reverse();
       for (let slotIdx = 0; slotIdx < bottomToTop.length; slotIdx++) {
         const ing = INGREDIENTS.find(i => i.id === bottomToTop[slotIdx].ingredientId);
         const img = await loadPhoto(ing.img);
-        const [sx, sy] = TOPPING_SLOTS[Math.min(slotIdx, TOPPING_SLOTS.length - 1)];
-        const px = cx + (sx - 50) / 50 * radius;
-        const py = cy + (sy - 50) / 50 * radius;
-        ctx.save();
-        ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 14;
-        ctx.beginPath(); ctx.arc(px, py, pieceR * 0.92, 0, Math.PI * 2); ctx.closePath();
-        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fill();
-        ctx.restore();
+        const slot = Math.min(slotIdx, TOPPING_SLOTS.length - 1);
+        const [sx, sy] = TOPPING_SLOTS[slot];
+        const px = ox + sx / 100 * stageW, py = oy + sy / 100 * stageH;
+        const pw = stageW * sizePct / 100 * (ing.scale || 1);
+        const ph = img ? pw * (img.height / img.width) * 0.86 : pw;
         if (img) {
           ctx.save();
-          ctx.beginPath(); ctx.arc(px, py, pieceR, 0, Math.PI * 2); ctx.clip();
-          const sc = Math.max((pieceR * 2) / img.width, (pieceR * 2) / img.height);
-          ctx.drawImage(img, px - img.width * sc / 2, py - img.height * sc / 2, img.width * sc, img.height * sc);
+          ctx.translate(px, py);
+          ctx.rotate(TOPPING_ROTS[slot] * Math.PI / 180);
+          ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 22;
+          ctx.shadowOffsetX = 8; ctx.shadowOffsetY = 14;
+          ctx.drawImage(img, -pw / 2, -ph / 2, pw, ph);
           ctx.restore();
         }
         const number = count - slotIdx;
+        const bx = px + pw * 0.46, by = py - ph * 0.46;
         ctx.save();
-        ctx.beginPath(); ctx.arc(px + pieceR * 0.72, py - pieceR * 0.72, 30, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(11,6,17,0.9)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 27, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(11,6,17,0.85)"; ctx.fill();
         ctx.lineWidth = 4; ctx.strokeStyle = "#E5B95C"; ctx.stroke();
-        ctx.fillStyle = "#E5B95C"; ctx.font = "800 34px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#E5B95C"; ctx.font = "800 31px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(String(number), px + pieceR * 0.72, py - pieceR * 0.72 + 2);
+        ctx.fillText(String(number), bx, by + 2);
         ctx.restore();
       }
-      ctx.restore();
-      ctx.save();
-      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.lineWidth = 7; ctx.strokeStyle = "rgba(247,239,229,0.35)"; ctx.stroke();
-      ctx.restore();
     }
 
     /* ==========================================================================
@@ -1959,7 +1965,7 @@
       ctx.font = "800 76px 'Syne', sans-serif";
       ctx.fillText(STORE_CONFIG.name, 540, 280);
 
-      // Desenha a tigela fotográfica com as mesmas peças do montador
+      // Desenha o copo fotográfico com os mesmos recortes do montador
       await drawBowlOnCanvas(ctx, 540, 920, 340);
 
       // Lista das camadas no rodapé do card
