@@ -507,22 +507,9 @@
     }
 
     /* Canvas Visual do Copo Montado */
-    .cup-canvas-container {
-      position: relative;
-      width: 260px;
-      height: 340px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0 12px;
-    }
+    
 
-    #cup-visualizer {
-      width: 260px;
-      height: 340px;
-      display: block;
-      filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.65));
-    }
+    
 
     .cup-badge-float {
       position: absolute;
@@ -649,16 +636,7 @@
       transform: scale(0.97);
     }
 
-    .ing-swatch {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
+    
 
     .ing-info strong {
       display: block;
@@ -792,13 +770,7 @@
       flex-shrink: 0;
     }
 
-    .layer-color-pill {
-      width: 14px;
-      height: 28px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
+    
 
     .layer-details {
       flex: 1;
@@ -1124,7 +1096,24 @@
     .pix-code{width:100%;min-height:76px;background:var(--bg-elevated);color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:.72rem;word-break:break-all}
     .confirmation{display:none;text-align:center;padding:12px 0}.confirmation.open{display:block}.confirmation-check{width:72px;height:72px;border-radius:50%;background:rgba(37,211,102,.16);color:var(--accent-green);display:grid;place-items:center;font-size:2.2rem;margin:0 auto 16px}
     .toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center}
-    @media(max-width:560px){.header-cta{display:none}.hero-sticky{padding-top:76px}.canvas-3d-wrapper{height:38vh;min-height:260px}.cup-canvas-container{width:min(260px,82vw)}#cup-visualizer{width:min(260px,82vw);height:auto;aspect-ratio:260/340}}
+    @media(max-width:560px){.header-cta{display:none}.hero-sticky{padding-top:76px}.canvas-3d-wrapper{height:38vh;min-height:260px}}
+
+
+    /* MONTADOR FOTO REAL: tigela vista de cima + peças fotográficas dos acompanhamentos */
+    .bowl-stage{position:relative;width:min(330px,86vw);aspect-ratio:1;margin:4px 0 14px}
+    .bowl-base{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 28px 44px rgba(0,0,0,.65),inset 0 0 0 6px rgba(247,239,229,.14)}
+    .bowl-base img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.38);display:block;transition:filter .4s ease}
+    .bowl-stage.is-empty .bowl-base img{filter:brightness(.62) saturate(.75)}
+    .bowl-rim{position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(247,239,229,.28);box-shadow:inset 0 0 34px rgba(0,0,0,.55);pointer-events:none;z-index:30}
+    .bowl-empty-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:31;background:rgba(11,6,17,.78);border:1px solid var(--border-subtle);color:var(--text-primary);padding:8px 14px;border-radius:var(--radius-pill);font-size:.8rem;font-weight:700;white-space:nowrap;pointer-events:none}
+    .topping-piece{position:absolute;transform:translate(-50%,-50%);border-radius:50%;transition:left .38s cubic-bezier(.22,1,.36,1),top .38s cubic-bezier(.22,1,.36,1),width .38s ease;will-change:transform}
+    .topping-piece img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:50%;
+      -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 98%);mask-image:radial-gradient(circle,#000 62%,transparent 98%);
+      filter:drop-shadow(0 10px 12px rgba(0,0,0,.55))}
+    .topping-num{position:absolute;top:2%;right:2%;width:22px;height:22px;border-radius:50%;background:rgba(11,6,17,.88);border:1.5px solid var(--accent-gold);color:var(--accent-gold);font-size:.72rem;font-weight:800;display:grid;place-items:center;z-index:2}
+    .ing-photo{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+    .layer-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid rgba(247,239,229,.25)}
+    .photo-credit{font-size:.68rem;color:var(--text-secondary);opacity:.75;text-align:center;margin-top:2px}
 
     /* Respeito a prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
@@ -1138,6 +1127,7 @@
   </style>
 </head>
 <body>
+  <!-- montador-foto-real-v2: tigela e acompanhamentos em fotos reais (Unsplash/Wikimedia) -->
   <div class="noise-overlay" aria-hidden="true"></div>
   <div class="ambient-glow" aria-hidden="true"></div>
 
@@ -1190,7 +1180,7 @@
         <div class="eyebrow">Ateliê Interativo</div>
         <h2>Seu copo, sua arquitetura.</h2>
       </div>
-      <p>Toque nos ingredientes para empilhar. Depois, arraste as camadas na coluna à direita para reorganizar a ordem do copo.</p>
+      <p>Toque nos ingredientes e veja cada acompanhamento cair sobre a tigela em foto real. Depois, arraste as camadas para reorganizar a ordem.</p>
     </div>
 
     <div class="builder-grid">
@@ -1221,10 +1211,14 @@
           </div>
         </div>
 
-        <div class="cup-canvas-container">
-          <span class="cup-badge-float" id="cup-size-badge">Copo 300ml</span>
-          <canvas id="cup-visualizer" width="520" height="680"></canvas>
+        <div class="bowl-stage is-empty" id="bowl-stage" role="img" aria-label="Tigela de açaí em foto real com os acompanhamentos escolhidos sobre a superfície">
+          <span class="cup-badge-float" id="cup-size-badge" style="z-index:32">Copo 300ml</span>
+          <div class="bowl-base"><img id="bowl-base-img" src="https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=900&auto=format&fit=crop" alt="Tigela de açaí vista de cima, foto real" crossorigin="anonymous"></div>
+          <div id="toppings-layer"></div>
+          <div class="bowl-rim"></div>
+          <span class="bowl-empty-label" id="bowl-empty-label">Tigela pronta — adicione camadas</span>
         </div>
+        <p class="photo-credit">Fotos reais: Unsplash e Wikimedia Commons</p>
 
         <div class="cup-quick-actions">
           <button type="button" class="btn-ghost" id="btn-preset">↺ Receita Clássica</button>
@@ -1435,19 +1429,20 @@
       700: { label: "700 ml", basePrice: 16.00, maxLayers: 11, nextSize: null }
     };
 
+    const BOWL_BASE_IMG = "https://images.unsplash.com/photo-1494597564530-871f2b93ac55?q=80&w=900&auto=format&fit=crop";
     const INGREDIENTS = [
-      { id: "acai", name: "Açaí Puro Cremoso", category: "bases", price: 3.50, color: "#4A156B", color2: "#2B0942", texture: "sorbet", emoji: "🫐" },
-      { id: "cupuacu", name: "Creme de Cupuaçu", category: "bases", price: 4.00, color: "#F2DFB6", color2: "#DFC48C", texture: "cream", emoji: "🍈" },
-      { id: "creme-ninho", name: "Creme de Leite Ninho", category: "bases", price: 4.50, color: "#FFFDF7", color2: "#EFE6D2", texture: "cream", emoji: "🥛" },
-      { id: "leite-cond", name: "Leite Condensado", category: "caldas", price: 2.50, color: "#F7E7B4", color2: "#E6CE8A", texture: "drizzle", emoji: "🍯" },
-      { id: "leite-ninho-po", name: "Leite Ninho em Pó", category: "caldas", price: 3.00, color: "#FAF6EB", color2: "#E8E0CC", texture: "powder", emoji: "☁️" },
-      { id: "nutella", name: "Creme de Avelã (Nutella)", category: "caldas", price: 5.50, color: "#3D1E10", color2: "#241007", texture: "drizzle", emoji: "🍫" },
-      { id: "morango", name: "Morango Fresco Picado", category: "frutas", price: 4.00, color: "#E63946", color2: "#9E1924", texture: "chunks", emoji: "🍓" },
-      { id: "banana", name: "Banana Caramelizada", category: "frutas", price: 2.50, color: "#F4D35E", color2: "#D9AE2B", texture: "chunks", emoji: "🍌" },
-      { id: "kiwi", name: "Kiwi Fatiado", category: "frutas", price: 3.50, color: "#7CB518", color2: "#4F770E", texture: "chunks", emoji: "🥝" },
-      { id: "granola", name: "Granola Crocante Mel", category: "frutas", price: 2.50, color: "#B07D48", color2: "#7A5126", texture: "crunch", emoji: "🌾" },
-      { id: "pacoca", name: "Paçoca Triturada", category: "caldas", price: 2.50, color: "#C9965B", color2: "#9C6D38", texture: "powder", emoji: "🥜" },
-      { id: "chocoball", name: "Chocoball Crocante", category: "frutas", price: 3.00, color: "#2B1B17", color2: "#D9C5B2", texture: "crunch", emoji: "⚪" }
+      { id: "acai", name: "Açaí Puro Cremoso", category: "bases", price: 3.50, img: "https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?q=80&w=600&auto=format&fit=crop", alt: "Açaí roxo cremoso em foto real" },
+      { id: "cupuacu", name: "Creme de Cupuaçu", category: "bases", price: 4.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Theobroma%20grandiflorum%2C%20source%20of%20Cupulate%20Chocolate%20%289906147393%29.jpg?width=600", alt: "Fruto do cupuaçu aberto em foto real" },
+      { id: "creme-ninho", name: "Creme de Leite Ninho", category: "bases", price: 4.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Vanilla%20bean%20ice%20cream%20%283086700978%29.jpg?width=600", alt: "Creme branco aveludado em foto real" },
+      { id: "leite-cond", name: "Leite Condensado", category: "caldas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Tin%20of%20condensed%20milk.jpg?width=600", alt: "Leite condensado em foto real" },
+      { id: "leite-ninho-po", name: "Leite Ninho em Pó", category: "caldas", price: 3.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Milk%20powder%20cropped.jpg?width=600", alt: "Leite em pó em foto real" },
+      { id: "nutella", name: "Creme de Avelã (Nutella)", category: "caldas", price: 5.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Crema%20di%20cioccolato.jpg?width=600", alt: "Creme de chocolate com avelã em foto real" },
+      { id: "morango", name: "Morango Fresco Picado", category: "frutas", price: 4.00, img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?q=80&w=600&auto=format&fit=crop", alt: "Morangos frescos em foto real" },
+      { id: "banana", name: "Banana Caramelizada", category: "frutas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Banana%20chips%20packets.jpg?width=600", alt: "Rodelas douradas de banana em foto real" },
+      { id: "kiwi", name: "Kiwi Fatiado", category: "frutas", price: 3.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Kiwi%20%28Actinidia%20chinensis%29%201%20Luc%20Viatour.jpg?width=600", alt: "Kiwi fatiado em foto real" },
+      { id: "granola", name: "Granola Crocante Mel", category: "frutas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Granola%20Blueberry%20Top.jpg?width=600", alt: "Granola crocante em foto real" },
+      { id: "pacoca", name: "Paçoca Triturada", category: "caldas", price: 2.50, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Pa%C3%A7oca.jpg?width=600", alt: "Paçoca de amendoim em foto real" },
+      { id: "chocoball", name: "Chocoball Crocante", category: "frutas", price: 3.00, img: "https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate%20Balls.jpg?width=600", alt: "Bolinhas de chocolate em foto real" }
     ];
 
     // Receita clássica do vídeo (armazenada de CIMA para BAIXO na UI, invertida na física do copo)
@@ -1676,158 +1671,67 @@
     }
 
     /* ==========================================================================
-       3. RENDERIZADOR DO COPO TRANSPARENTE EM CAMADAS (CANVAS 2D DE ALTA DEFINIÇÃO)
+       3. MONTADOR FOTO REAL: TIGELA VISTA DE CIMA + PEÇAS FOTOGRÁFICAS
+       Cada camada é a foto real do ingrediente em máscara circular suave sobre
+       a superfície do açaí, com sombra, número da composição e queda via GSAP.
        ========================================================================== */
-    function drawCupOnCanvas(canvas, layersTopToBottom, sizeKey, isStoryMode = false, preserveBackground = false) {
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-      if (!preserveBackground) ctx.clearRect(0, 0, w, h);
-
-      const sizeCfg = SIZES[sizeKey];
-      const maxSlots = sizeCfg.maxLayers;
-
-      // Geometria do copo transparente
-      const centerX = w / 2;
-      const topY = isStoryMode ? h * 0.31 : 95;
-      const bottomY = isStoryMode ? h * 0.67 : h - 55;
-      const cupHeight = bottomY - topY;
-      const topRadius = isStoryMode ? 175 : 138;
-      const bottomRadius = isStoryMode ? 122 : 96;
-
-      // Sombra de contato no chão
-      const shadowGrad = ctx.createRadialGradient(centerX, bottomY + 14, 10, centerX, bottomY + 14, bottomRadius * 1.3);
-      shadowGrad.addColorStop(0, "rgba(0,0,0,0.65)");
-      shadowGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = shadowGrad;
-      ctx.beginPath();
-      ctx.ellipse(centerX, bottomY + 14, bottomRadius * 1.25, 22, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Caminho trapezoidal arredondado do interior do copo
-      function traceCupPath(inset = 0) {
-        const tY = topY + inset;
-        const bY = bottomY - inset;
-        const tR = topRadius - inset;
-        const bR = bottomRadius - inset;
-        const corner = 22;
-
-        ctx.beginPath();
-        ctx.moveTo(centerX - tR, tY);
-        ctx.lineTo(centerX + tR, tY);
-        ctx.lineTo(centerX + bR, bY - corner);
-        ctx.quadraticCurveTo(centerX + bR, bY, centerX + bR - corner, bY);
-        ctx.lineTo(centerX - bR + corner, bY);
-        ctx.quadraticCurveTo(centerX - bR, bY, centerX - bR, bY - corner);
-        ctx.closePath();
+    // Posições (x%, y%) sobre a tigela, do centro para a borda (fundo -> topo)
+    const TOPPING_SLOTS = [
+      [50,50],[32,34],[68,34],[32,67],[68,67],[50,26],[50,75],
+      [24,50],[76,50],[38,50],[62,52]
+    ];
+    let pendingAnimUid = null;
+    const photoCache = {};
+    function loadPhoto(src) {
+      if (!photoCache[src]) {
+        photoCache[src] = new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
       }
+      return photoCache[src];
+    }
+    // Pré-carrega base + ingredientes para o Stories desenhar as mesmas fotos
+    [BOWL_BASE_IMG, ...INGREDIENTS.map(i => i.img)].forEach(loadPhoto);
 
-      // Fundo translúcido do copo vazio
-      ctx.save();
-      traceCupPath(0);
-      const glassBg = ctx.createLinearGradient(centerX - topRadius, topY, centerX + topRadius, bottomY);
-      glassBg.addColorStop(0, "rgba(255, 255, 255, 0.11)");
-      glassBg.addColorStop(0.5, "rgba(255, 255, 255, 0.04)");
-      glassBg.addColorStop(1, "rgba(255, 255, 255, 0.14)");
-      ctx.fillStyle = glassBg;
-      ctx.fill();
-      ctx.restore();
+    function toppingSizePct(count) {
+      if (count <= 3) return 42;
+      if (count <= 5) return 37;
+      if (count <= 8) return 31;
+      return 27;
+    }
 
-      // Desenhar camadas de BAIXO para CIMA
-      const bottomToTop = [...layersTopToBottom].reverse();
-      const slotHeight = (cupHeight - 16) / maxSlots;
-
-      ctx.save();
-      traceCupPath(5);
-      ctx.clip();
-
-      bottomToTop.forEach((layerObj, idx) => {
-        const ing = INGREDIENTS.find(i => i.id === layerObj.ingredientId);
-        if (!ing) return;
-
-        const yBottom = bottomY - 5 - idx * slotHeight;
-        const yTop = yBottom - slotHeight - 2;
-
-        // Gradiente cilíndrico para dar volume 3D à camada
-        const layerGrad = ctx.createLinearGradient(centerX - topRadius, yTop, centerX + topRadius, yTop);
-        layerGrad.addColorStop(0, ing.color2);
-        layerGrad.addColorStop(0.32, ing.color);
-        layerGrad.addColorStop(0.72, ing.color);
-        layerGrad.addColorStop(1, ing.color2);
-
-        ctx.fillStyle = layerGrad;
-        ctx.beginPath();
-        ctx.moveTo(centerX - topRadius - 10, yBottom + 6);
-
-        // Onda orgânica na interface entre camadas
-        const waves = 6;
-        const step = ((topRadius + 10) * 2) / waves;
-        for (let s = 0; s <= waves; s++) {
-          const wx = (centerX - topRadius - 10) + s * step;
-          const wy = yTop + Math.sin(s * 1.4 + idx) * 4.5;
-          if (s === 0) ctx.lineTo(wx, wy);
-          else ctx.quadraticCurveTo(wx - step * 0.5, wy + (s % 2 === 0 ? 4 : -4), wx, wy);
-        }
-
-        ctx.lineTo(centerX + topRadius + 10, yBottom + 6);
-        ctx.closePath();
-        ctx.fill();
-
-        // Texturas específicas por tipo de ingrediente
-        if (ing.texture === "chunks") {
-          // Pedaços visíveis (morango, banana, kiwi)
-          ctx.fillStyle = "rgba(255,255,255,0.22)";
-          for (let p = 0; p < 7; p++) {
-            const px = centerX - bottomRadius * 0.75 + ((p * 47 + idx * 19) % (bottomRadius * 1.5));
-            const py = yTop + slotHeight * 0.35 + ((p * 13) % (slotHeight * 0.45));
-            ctx.beginPath();
-            if (ctx.roundRect) ctx.roundRect(px, py, 16, 11, 5); else ctx.rect(px, py, 16, 11);
-            ctx.fill();
-          }
-        } else if (ing.texture === "crunch" || ing.texture === "powder") {
-          // Grânulos crocantes / pó
-          ctx.fillStyle = "rgba(255,255,255,0.28)";
-          for (let g = 0; g < 18; g++) {
-            const gx = centerX - bottomRadius * 0.8 + ((g * 31 + idx * 23) % (bottomRadius * 1.6));
-            const gy = yTop + 6 + ((g * 17) % Math.max(10, slotHeight - 8));
-            ctx.beginPath();
-            ctx.arc(gx, gy, ing.texture === "crunch" ? 3 : 1.6, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      });
-
-      ctx.restore();
-
-      // Reflexos especulares do plástico transparente por cima das camadas
-      ctx.save();
-      traceCupPath(0);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
-      ctx.stroke();
-
-      // Brilho vertical esquerdo (efeito copo cristal)
-      const shineGrad = ctx.createLinearGradient(centerX - topRadius * 0.78, topY, centerX - topRadius * 0.42, topY);
-      shineGrad.addColorStop(0, "rgba(255,255,255,0.26)");
-      shineGrad.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = shineGrad;
-      ctx.beginPath();
-      ctx.moveTo(centerX - topRadius * 0.78, topY + 12);
-      ctx.lineTo(centerX - topRadius * 0.48, topY + 12);
-      ctx.lineTo(centerX - bottomRadius * 0.44, bottomY - 16);
-      ctx.lineTo(centerX - bottomRadius * 0.74, bottomY - 16);
-      ctx.closePath();
-      ctx.fill();
-
-      // Tampa / Aro superior elíptico do copo
-      ctx.beginPath();
-      ctx.ellipse(centerX, topY, topRadius + 4, 15, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-      ctx.stroke();
-      ctx.restore();
+    function renderBowl() {
+      const stage = document.getElementById("bowl-stage");
+      const layer = document.getElementById("toppings-layer");
+      const count = state.layers.length;
+      stage.classList.toggle("is-empty", count === 0);
+      document.getElementById("bowl-empty-label").style.display = count ? "none" : "";
+      const size = toppingSizePct(count);
+      // Fundo primeiro (slot central), topo por último (maior z-index)
+      const bottomToTop = [...state.layers].reverse();
+      layer.innerHTML = bottomToTop.map((item, slotIdx) => {
+        const ing = INGREDIENTS.find(i => i.id === item.ingredientId);
+        const number = count - slotIdx; // 1 = topo, igual à lista numerada
+        const [x, y] = TOPPING_SLOTS[Math.min(slotIdx, TOPPING_SLOTS.length - 1)];
+        return `<figure class="topping-piece" data-uid="${item.uid}" title="${number}. ${ing.name}"
+          style="left:${x}%;top:${y}%;width:${size}%;z-index:${10 + slotIdx}">
+          <img src="${ing.img}" alt="${ing.alt}" crossorigin="anonymous" loading="lazy">
+          <span class="topping-num">${number}</span>
+        </figure>`;
+      }).join("");
+      if (pendingAnimUid && typeof gsap !== "undefined" &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const el = layer.querySelector(`[data-uid="${pendingAnimUid}"]`);
+        if (el) gsap.fromTo(el,
+          { y: -90, scale: 1.55, opacity: 0, rotation: -8 },
+          { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.55, ease: "bounce.out",
+            clearProps: "transform,opacity" });
+      }
+      pendingAnimUid = null;
     }
 
     /* ==========================================================================
@@ -1861,9 +1765,7 @@
       grid.innerHTML = filtered.map(ing => `
         <button type="button" class="ing-card" data-add="${ing.id}">
           <span class="ing-add-icon">+</span>
-          <div class="ing-swatch" style="background: linear-gradient(135deg, ${ing.color}, ${ing.color2});">
-            ${ing.emoji}
-          </div>
+          <img class="ing-photo" src="${ing.img}" alt="${ing.alt}" loading="lazy" crossorigin="anonymous">
           <div class="ing-info">
             <strong>${ing.name}</strong>
             <span class="ing-price">+ ${formatBRL(ing.price)}</span>
@@ -1885,9 +1787,9 @@
           <li class="layer-item" data-uid="${layer.uid}">
             <span class="drag-handle" aria-hidden="true">⋮⋮</span>
             <span class="layer-num">${index + 1}</span>
-            <span class="layer-color-pill" style="background:${ing.color};"></span>
+            <img class="layer-photo" src="${ing.img}" alt="" loading="lazy" crossorigin="anonymous">
             <div class="layer-details">
-              <strong>${ing.emoji} ${ing.name}</strong>
+              <strong>${ing.name}</strong>
               <span>+ ${formatBRL(ing.price)}</span>
             </div>
             <button type="button" class="layer-remove" data-remove="${layer.uid}" aria-label="Remover camada ${ing.name}">✕</button>
@@ -1923,8 +1825,7 @@
       }
 
       renderLayersList();
-      const cupCanvas = document.getElementById("cup-visualizer");
-      drawCupOnCanvas(cupCanvas, state.layers, state.size, false);
+      renderBowl();
     }
 
     function triggerUpsellIfNeeded() {
@@ -1949,10 +1850,9 @@
       }
 
       // Adiciona sempre no TOPO do copo (índice 0)
-      state.layers.unshift({
-        uid: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        ingredientId
-      });
+      const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      state.layers.unshift({ uid, ingredientId });
+      pendingAnimUid = uid;
 
       updateUI();
 
@@ -1971,10 +1871,64 @@
       updateUI();
     }
 
+
+    // Stories: mesma tigela e mesmas fotos do montador, recortadas em círculo
+    async function drawBowlOnCanvas(ctx, cx, cy, radius) {
+      const base = await loadPhoto(BOWL_BASE_IMG);
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.65)"; ctx.shadowBlur = 60; ctx.shadowOffsetY = 34;
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.closePath();
+      ctx.fillStyle = "#2B0942"; ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.clip();
+      if (base) {
+        const scale = Math.max((radius * 2.76) / base.width, (radius * 2.76) / base.height);
+        const dw = base.width * scale, dh = base.height * scale;
+        ctx.drawImage(base, cx - dw / 2, cy - dh / 2, dw, dh);
+      }
+      const count = state.layers.length;
+      const pieceR = radius * toppingSizePct(count) / 100;
+      const bottomToTop = [...state.layers].reverse();
+      for (let slotIdx = 0; slotIdx < bottomToTop.length; slotIdx++) {
+        const ing = INGREDIENTS.find(i => i.id === bottomToTop[slotIdx].ingredientId);
+        const img = await loadPhoto(ing.img);
+        const [sx, sy] = TOPPING_SLOTS[Math.min(slotIdx, TOPPING_SLOTS.length - 1)];
+        const px = cx + (sx - 50) / 50 * radius;
+        const py = cy + (sy - 50) / 50 * radius;
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 14;
+        ctx.beginPath(); ctx.arc(px, py, pieceR * 0.92, 0, Math.PI * 2); ctx.closePath();
+        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fill();
+        ctx.restore();
+        if (img) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(px, py, pieceR, 0, Math.PI * 2); ctx.clip();
+          const sc = Math.max((pieceR * 2) / img.width, (pieceR * 2) / img.height);
+          ctx.drawImage(img, px - img.width * sc / 2, py - img.height * sc / 2, img.width * sc, img.height * sc);
+          ctx.restore();
+        }
+        const number = count - slotIdx;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(px + pieceR * 0.72, py - pieceR * 0.72, 30, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(11,6,17,0.9)"; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#E5B95C"; ctx.stroke();
+        ctx.fillStyle = "#E5B95C"; ctx.font = "800 34px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(number), px + pieceR * 0.72, py - pieceR * 0.72 + 2);
+        ctx.restore();
+      }
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.lineWidth = 7; ctx.strokeStyle = "rgba(247,239,229,0.35)"; ctx.stroke();
+      ctx.restore();
+    }
+
     /* ==========================================================================
        5. GERADOR DE IMAGEM COMPARTILHÁVEL PARA STORIES (1080x1920)
        ========================================================================== */
-    function generateStoryDataURL() {
+    async function generateStoryDataURL() {
       const offscreen = document.createElement("canvas");
       offscreen.width = 1080;
       offscreen.height = 1920;
@@ -2005,8 +1959,8 @@
       ctx.font = "800 76px 'Syne', sans-serif";
       ctx.fillText(STORE_CONFIG.name, 540, 280);
 
-      // Desenha o copo montado no centro
-      drawCupOnCanvas(offscreen, state.layers, state.size, true, true);
+      // Desenha a tigela fotográfica com as mesmas peças do montador
+      await drawBowlOnCanvas(ctx, 540, 920, 340);
 
       // Lista das camadas no rodapé do card
       ctx.fillStyle = "rgba(21, 12, 33, 0.85)";
@@ -2026,7 +1980,7 @@
       const previewLayers = state.layers.slice(0, 6);
       previewLayers.forEach((l, idx) => {
         const ing = INGREDIENTS.find(i => i.id === l.ingredientId);
-        const text = `${idx + 1}. ${ing.emoji} ${ing.name}`;
+        const text = `${idx + 1}. ${ing.name}`;
         ctx.fillText(text, 540, 1460 + idx * 42);
       });
 
@@ -2292,12 +2246,12 @@
 
       // Gerar e baixar imagem para Stories
       let currentStoryDataUrl = "";
-      document.getElementById("btn-generate-story").addEventListener("click", () => {
+      document.getElementById("btn-generate-story").addEventListener("click", async () => {
         if (state.layers.length === 0) {
           showToast("Adicione pelo menos 1 camada antes de gerar o Story.");
           return;
         }
-        currentStoryDataUrl = generateStoryDataURL();
+        currentStoryDataUrl = await generateStoryDataURL();
         document.getElementById("story-preview-img").src = currentStoryDataUrl;
         document.getElementById("story-modal").classList.add("open");
       });
